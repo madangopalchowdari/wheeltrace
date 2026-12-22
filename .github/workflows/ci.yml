@@ -159,7 +159,7 @@ jobs:
   regression:
     name: Regression
     needs: quality
-    uses: madangopalchowdari/wheeltrace-regression/.github/workflows/suites.yml@c8238ec7455d25de30f1822c4cb33b5f4e7e8c13 # v1.0.0
+    uses: madangopalchowdari/wheeltrace-regression/.github/workflows/suites.yml@d4c8a1327f2b530d1f1f8a46cafdf666a0119580 # v1.0.0
     permissions:
       contents: read
     with:

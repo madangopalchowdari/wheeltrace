@@ -50,8 +50,7 @@ are published there.
 - **Project cases.** 9 for a publisher and 13 for a consumer, with expectations written before the
   first run.
 - **Sensitivity.** The suites notice two of the defects that the audit fixed when they run on the
-  commit before it. The other four need metadata that these real releases do not have, so only the
-  tests in this repository cover them.
+  commit before it. Only the tests in this repository cover the other four.
 
 ## Clean installation
 

@@ -99,6 +99,11 @@ def test_workflow_safety(path: Path) -> None:
     for use in re.findall(r"uses: (.+)", text):
         assert re.fullmatch(r"[\w./-]+@[0-9a-f]{40} # v\d+\.\d+\.\d+", use), use
     for name, job in workflow["jobs"].items():
+        if "uses" in job:  # a called workflow sets its own time limit
+            assert job["uses"].startswith("madangopalchowdari/wheeltrace-regression/")
+            assert job["permissions"] == {"contents": "read"}
+            assert "secrets" not in job
+            continue
         assert "timeout-minutes" in job, name
         if "write" in str(job["permissions"]):
             assert (name, job["permissions"]) == ("publish", {"id-token": "write"})

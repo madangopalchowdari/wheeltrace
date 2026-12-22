@@ -131,7 +131,7 @@ A failed lookup is never reported as a missing file, and missing evidence never 
 
 ## 🧪 How it is tested
 
-| | |
+| Layer | What runs |
 | --- | --- |
 | **Every change** | Unit, property, contract and end-to-end tests on Linux, macOS and Windows. [Numbers](docs/release/evidence.md) |
 | **From the outside** | [wheeltrace-regression](https://github.com/madangopalchowdari/wheeltrace-regression) installs WheelTrace and runs 38 cases. [Latest results](https://github.com/madangopalchowdari/wheeltrace-regression/blob/results/README.md) |
