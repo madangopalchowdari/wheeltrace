@@ -1,6 +1,6 @@
 # Progress
 
-Read this first when you resume work. Update it when a milestone changes. Last update: 2026-12-22.
+Read this first when you resume work. Update it when a milestone changes. Last update: 2026-12-23.
 
 | Milestone | State | Proof |
 | --- | --- | --- |
@@ -10,7 +10,7 @@ Read this first when you resume work. Update it when a milestone changes. Last u
 | M3 PyPI capture and watch | done | `tests/integration`, and the live test |
 | M4 Consumer mode, `uv.lock`, `pylock.toml` | done | `tests/contract/test_locks.py`, [lock files](reference/locks.md) |
 | M5 Targets and content | done | `tests/unit/test_compatibility.py`. Real installs of wheels are not tested |
-| M6 CI and contributor material | done | [First CI run](https://github.com/madangopalchowdari/wheeltrace/actions/runs/51124818274), `tests/cli/test_ci_example.py` |
+| M6 CI and contributor material | done | [CI run](https://github.com/madangopalchowdari/wheeltrace/actions/runs/51160447810), `tests/cli/test_ci_example.py` |
 | M7 Release candidate | local part done | [Evidence](release/evidence.md), [checklist](release/checklist.md) |
 
 ## State of the repository

@@ -25,16 +25,15 @@ bodies.
 
 ## CI
 
-[First run](https://github.com/madangopalchowdari/wheeltrace/actions/runs/51124818274), 2026-12-22, on GitHub-hosted runners:
+[Run for commit 0f05470](https://github.com/madangopalchowdari/wheeltrace/actions/runs/51160447810), 2026-12-23, on GitHub-hosted runners. All 13 jobs passed:
 
 | System | Python | Result |
 | --- | --- | --- |
-| Ubuntu 24.04, x86_64 | 3.12, 3.13, 3.14, 3.15 | 774 passed, 1 skipped on each |
-| Windows Server 2025, x64 | 3.12, 3.15 | 763 passed, 12 skipped on each. Coverage 97.77% |
-| macOS 15, arm64 | 3.15 | 774 passed, 1 skipped |
-| macOS 15, arm64 | 3.12 | still waiting for a runner when this was written |
-| Ubuntu 24.04, lowest dependencies | 3.12 | 769 passed, 1 skipped |
-| Ubuntu 24.04, experimental | 3.16 prerelease | 766 passed, 4 skipped |
+| Ubuntu 24.04, x86_64 | 3.12, 3.13, 3.14, 3.15 | 795 passed, 1 skipped on each |
+| Windows Server 2025, x64 | 3.12, 3.15 | 784 passed, 12 skipped on each. Coverage 97.88% |
+| macOS 15, arm64 | 3.12, 3.15 | 795 passed, 1 skipped on each |
+| Ubuntu 24.04, lowest dependencies | 3.12 | 790 passed, 1 skipped |
+| Ubuntu 24.04, experimental | 3.16 prerelease | 787 passed, 4 skipped |
 
 The sample release check returned the expected exit code 1.
 
