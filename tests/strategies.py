@@ -4,6 +4,7 @@ from hypothesis import strategies as st
 from support import (
     LINUX,
     MAC,
+    PURE,
     SDIST,
     WINDOWS,
     built,
@@ -22,17 +23,27 @@ from wheeltrace.domain.models import (
     Mode,
     Policy,
     Requirements,
+    Target,
     YankPolicy,
 )
+from wheeltrace.formats.targets import cpython_profile
 
-NAMES = [MAC, LINUX, WINDOWS, SDIST]
+NAMES = [MAC, LINUX, WINDOWS, SDIST, PURE]
+TARGETS = [
+    Target("linux", "3.13", cpython_profile("3.13", "manylinux_2_28_x86_64", False)),
+    Target("windows", "3.14", cpython_profile("3.14", "win_amd64", False)),
+    Target("incomplete", "3.13", ()),
+]
 DIGESTS = st.sampled_from([None, "a" * 64, "b" * 64])
 RECORDS = st.builds(
-    lambda name, digest, size, yanked: record(name, sha256=digest, size=size, yanked=yanked),
+    lambda name, digest, size, yanked, python: record(
+        name, sha256=digest, size=size, yanked=yanked, requires_python=python
+    ),
     st.sampled_from(NAMES),
     DIGESTS,
     st.sampled_from([None, 1, 2]),
     st.booleans(),
+    st.sampled_from([None, "<3.13", ">=3.13.2"]),
 )
 RECORD_LISTS = st.lists(RECORDS, unique_by=lambda item: item.filename)
 OBSERVATIONS = st.one_of(
@@ -53,6 +64,7 @@ def bundles(draw: st.DrawFn) -> EvidenceBundle:
         draw(st.lists(OBSERVATIONS, min_size=1, max_size=4)), key=lambda item: item.offset_ms
     )
     consumer = draw(st.booleans())
+    needed = draw(st.lists(st.sampled_from([*NAMES, *TARGETS]), unique=True, min_size=1))
     omitted = draw(st.lists(st.sampled_from(NAMES), unique=True))
     lock_files = [r for r in draw(RECORD_LISTS) if r.filename not in omitted]
     return bundle(
@@ -63,7 +75,8 @@ def bundles(draw: st.DrawFn) -> EvidenceBundle:
             verify_content=draw(st.booleans()),
         ),
         requirements=Requirements(
-            files=tuple(draw(st.lists(st.sampled_from(NAMES), unique=True, min_size=1)))
+            files=tuple(item for item in needed if isinstance(item, str)),
+            targets=tuple(item for item in needed if isinstance(item, Target)),
         ),
         build=None if consumer else built(*draw(RECORD_LISTS)),
         registry=registry(*observations),

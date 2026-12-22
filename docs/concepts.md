@@ -41,7 +41,10 @@ files listed is not the same as the five promised files, and WheelTrace names th
 
 A **target** is a promise about an environment, such as CPython 3.13 on `manylinux_2_28_x86_64`. Any
 listed wheel whose tags and `Requires-Python` admit it will do. This is a prediction from tags, not
-an installation test.
+an installation test. A listed wheel for another Python does not count, and neither does a yanked one
+while policy forbids yanks. The same rule decides whether a lock serves the target. If every wheel
+you built is listed and none fits, the publisher check says `listed` and the compatibility check
+reports the gap.
 
 ## Five checks
 

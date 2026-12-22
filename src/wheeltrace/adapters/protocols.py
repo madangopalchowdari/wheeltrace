@@ -14,6 +14,7 @@ from wheeltrace.domain.models import (
     BuildEvidence,
     LockEvidence,
     Observation,
+    Report,
     Subject,
 )
 
@@ -41,6 +42,12 @@ class RegistrySource(Protocol):
     def retry_after_s(self) -> float | None:
         """How long the registry asked clients to wait, as of the latest observation."""
         ...
+
+
+class ResultSink(Protocol):
+    """Receives each interim report of a watch, for progress messages."""
+
+    def __call__(self, report: Report, /) -> None: ...
 
 
 class LockReader(Protocol):

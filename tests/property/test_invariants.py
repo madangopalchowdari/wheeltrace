@@ -4,19 +4,22 @@ import json
 import string
 from dataclasses import replace
 
-from hypothesis import HealthCheck, assume, given, settings
+from hypothesis import given, settings
 from hypothesis import strategies as st
 from strategies import bundles
-from support import (
-    failed,
-)
+from support import built, bundle, failed, listed, locked, record, registry
 
 from wheeltrace import evaluate, load_bundle, render
 from wheeltrace.domain.models import (
     EvidenceBundle,
     Mode,
+    Policy,
+    Requirements,
+    Target,
+    YankPolicy,
 )
 from wheeltrace.formats.bundles import dump_bundle
+from wheeltrace.formats.targets import cpython_profile
 
 IDS = st.text(string.ascii_uppercase + string.digits + "_", min_size=1, max_size=5).filter(
     lambda value: value[0] in string.ascii_uppercase
@@ -136,15 +139,16 @@ def test_exit_code_follows_from_the_findings(original: EvidenceBundle) -> None:
         assert "inconclusive" in severities
 
 
-@settings(suppress_health_check=[HealthCheck.filter_too_much])
 @given(bundles())
-def test_a_pass_means_every_need_was_seen_listed(original: EvidenceBundle) -> None:
+def test_a_need_that_was_not_seen_listed_never_passes(original: EvidenceBundle) -> None:
     report = evaluate(original)
-    assume(report.exit_code == 0)
-    assert report.as_of is not None
+    if report.as_of is None:
+        assert report.exit_code == 2
+        return
     assert original.registry is not None
     seen = {r.filename for r in original.registry.observations[report.as_of.observation].files}
-    assert set(original.requirements.files) <= seen
+    if not set(original.requirements.files) <= seen:
+        assert report.exit_code != 0
 
 
 @given(bundles())
@@ -156,3 +160,71 @@ def test_a_trailing_failure_never_improves_a_verdict(original: EvidenceBundle) -
     )
     if evaluate(original).exit_code != 0:
         assert worse.exit_code != 0
+
+
+# --- A pass in target mode, checked against an independent and deliberately naive oracle ---
+
+_WHEELS = {
+    "demo-1.0-py3-none-any.whl": {"3.12", "3.13", "3.14"},
+    "demo-1.0-cp313-cp313-manylinux_2_17_x86_64.whl": {"3.13"},
+    "demo-1.0-cp312-abi3-manylinux_2_17_x86_64.whl": {"3.12", "3.13", "3.14"},
+    "demo-1.0-cp313-cp313-win_amd64.whl": set[str](),
+}
+# Requires-Python value -> the Linux targets it certainly admits.
+_RANGES = {
+    None: {"3.12", "3.13", "3.14"},
+    "<3.13": {"3.12"},
+    ">=3.13": {"3.13", "3.14"},
+    ">=3.13.2": {"3.14"},
+}
+
+
+@settings(max_examples=1000)
+@given(st.data())
+def test_a_target_passes_only_if_a_wheel_serves_it(data: st.DataObject) -> None:
+    pythons = data.draw(
+        st.lists(st.sampled_from(["3.12", "3.13", "3.14"]), min_size=1, unique=True)
+    )
+    names = st.lists(st.sampled_from(sorted(_WHEELS)), unique=True)
+    seen = {
+        name: record(
+            name,
+            requires_python=data.draw(st.sampled_from(list(_RANGES))),
+            yanked=data.draw(st.booleans()),
+        )
+        for name in data.draw(names)
+    }
+    publisher, allow = data.draw(st.booleans()), data.draw(st.booleans())
+    some = st.lists(st.sampled_from(sorted(seen)), unique=True) if seen else st.just([])
+    lock = data.draw(st.none() | some)
+    report = evaluate(
+        bundle(
+            requirements=Requirements(
+                targets=tuple(
+                    Target(p, p, cpython_profile(p, "manylinux_2_28_x86_64", False))
+                    for p in pythons
+                )
+            ),
+            policy=Policy(
+                mode=Mode.PUBLISHER if publisher else Mode.CONSUMER,
+                yanked=YankPolicy.ALLOW if allow else YankPolicy.FAIL,
+            ),
+            build=built(*data.draw(names)) if publisher else None,
+            registry=registry(listed(*seen.values(), at=data.draw(st.sampled_from([0, 300])))),
+            lock=None if lock is None else locked(*lock),
+        )
+    )
+    serving = {
+        python: {
+            name
+            for name, item in seen.items()
+            if python in _WHEELS[name] & _RANGES[item.requires_python]
+            and (allow or not item.yanked)
+        }
+        for python in pythons
+    }
+    if report.exit_code == 0:
+        assert all(serving.values())
+        assert lock is None or all(names & set(lock) for names in serving.values())
+    if not publisher and all(serving.values()) and (lock is None or set(lock) == set(seen)):
+        assert report.exit_code == 0  # and no false alarm

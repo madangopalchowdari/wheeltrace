@@ -474,3 +474,55 @@ def test_color_needs_a_terminal_and_permission(
     assert "\x1b" not in run(*args, "--no-color").out
     monkeypatch.setenv("NO_COLOR", "1")
     assert "\x1b" not in run(*args).out
+
+
+# --- Outputs never destroy evidence --------------------------------------------------------
+
+
+def test_an_existing_output_is_refused_before_anything_is_saved(run: Run, workspace: Path) -> None:
+    taken, saved = workspace / "taken.txt", workspace / "saved.json"
+    taken.write_text("keep")
+    result = run("check", "--config", workspace / "wheeltrace.toml", "--save", saved,
+                 "--output", taken)  # fmt: skip
+    assert (result.code, result.out) == (2, "")
+    assert "output_exists (--output)" in result.err
+    assert taken.read_text() == "keep"
+    assert not saved.exists()
+
+
+def test_the_report_cannot_replace_the_evidence_it_is_about(run: Run, workspace: Path) -> None:
+    target = workspace / "same.json"
+    result = run("check", "--config", workspace / "wheeltrace.toml", "--save", target,
+                 "--output", workspace / "." / "x" / ".." / "same.json", "--force")  # fmt: skip
+    assert (result.code, "same_output" in result.err) == (2, True)
+    assert not target.exists()
+
+
+@pytest.mark.parametrize("option", ["--save", "--output"])
+def test_an_input_is_never_overwritten_even_with_force(
+    run: Run, workspace: Path, option: str
+) -> None:
+    lock = workspace / "uv.lock"
+    lock.write_bytes(b"version = 1\n")
+    alias = workspace / "alias.lock"
+    alias.hardlink_to(lock)
+    for path in (lock, alias):
+        result = run("check", "--config", workspace / "wheeltrace.toml", "--mode", "consumer",
+                     "--lock", lock, option, path, "--force")  # fmt: skip
+        assert (result.code, f"output_is_input ({option})" in result.err) == (2, True)
+    assert lock.read_bytes() == b"version = 1\n"
+
+
+@pytest.mark.parametrize("value", ["000000000000999999999999", "1" * 5000, "-1", "1.5", "\u0663"])
+def test_numeric_options_stay_inside_their_bounds(run: Run, value: str) -> None:
+    result = run("watch", "--config", "none.toml", f"--deadline={value}")
+    assert result.code == 2
+    assert "use a whole number from 0 to" in result.err
+
+
+def test_explain_a_code_in_each_format(run: Run) -> None:
+    document = json.loads(run("explain", "--code", "LOCK_GAP", "--format", "json").out)
+    assert (document["schema"], document["code"]) == ("wheeltrace.code", "LOCK_GAP")
+    assert document.keys() > {"summary", "basis", "limit", "next_check"}
+    assert run("explain", "--code", "LOCK_GAP", "--format", "markdown").out.startswith("### ")
+    assert run("explain", "--code", "LOCK_GAP").out.startswith("LOCK_GAP\n  What:")

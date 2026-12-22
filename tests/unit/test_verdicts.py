@@ -480,6 +480,84 @@ def test_requires_python_can_rule_out_a_wheel_with_matching_tags() -> None:
     assert states(report)["compatibility"] == "uncovered"
 
 
+OLD_PURE = record(PURE, requires_python="<3.13")  # right tags, wrong Python
+
+
+def test_a_wheel_for_another_python_does_not_end_the_wait_for_the_right_one() -> None:
+    needs = targets(LINUX_313, build=built(PURE, LINUX))
+    early = evaluate(bundle(**needs, registry=registry(listed(OLD_PURE, at=10))))
+    assert (states(early)["publisher"], early.exit_code) == ("pending", 2)
+    assert states(early)["compatibility"] == "deferred"
+    late = evaluate(bundle(**needs, registry=registry(listed(OLD_PURE, at=300))))
+    assert (states(late)["publisher"], late.missing, late.exit_code) == ("unseen", ("linux",), 1)
+    seen = registry(listed(OLD_PURE, at=300), listed(OLD_PURE, LINUX, at=400))
+    assert finding(evaluate(bundle(**needs, registry=seen)), "FIRST_SEEN_AFTER_DEADLINE").ids
+
+
+def test_a_target_is_yanked_when_its_only_usable_wheel_is() -> None:
+    seen = registry(listed(OLD_PURE, record(LINUX, yanked=True)))
+    needs = targets(LINUX_313, policy=CONSUMER, build=None, registry=seen)
+    report = evaluate(bundle(**needs))
+    assert (codes(report, "gap"), report.exit_code) == (["YANKED"], 1)
+
+
+def test_a_yanked_wheel_does_not_settle_an_undecided_target() -> None:
+    seen = registry(listed(record(PURE, requires_python=">=3.13.2"), record(LINUX, yanked=True)))
+    report = evaluate(bundle(**targets(LINUX_313, policy=CONSUMER, build=None, registry=seen)))
+    assert codes(report) == ["TARGET_UNDECIDED"]
+
+
+def test_a_lock_with_only_an_unusable_wheel_does_not_cover_the_target() -> None:
+    seen = registry(listed(OLD_PURE, LINUX))
+    needs = targets(LINUX_313, policy=CONSUMER, build=None, registry=seen)
+    report = evaluate(bundle(**needs, lock=locked(PURE)))
+    assert (codes(report, "gap"), report.exit_code) == (["LOCK_GAP"], 1)
+    assert states(report)["consumer"] == "lock_gap"
+    assert evaluate(bundle(**needs, lock=locked(PURE, LINUX))).exit_code == 0
+
+
+def test_a_lock_that_offers_only_a_yanked_wheel_follows_the_yank_policy() -> None:
+    seen = registry(listed(record(PURE, yanked=True), LINUX))
+    for yanked, exit_code in ((YankPolicy.FAIL, 1), (YankPolicy.ALLOW, 0)):
+        policy = Policy(mode=Mode.CONSUMER, yanked=yanked)
+        needs = targets(LINUX_313, policy=policy, build=None, registry=seen)
+        assert evaluate(bundle(**needs, lock=locked(PURE))).exit_code == exit_code
+
+
+def test_an_allowed_yanked_wheel_can_settle_a_target() -> None:
+    seen = registry(listed(record(PURE, requires_python=">=3.13.2"), record(LINUX, yanked=True)))
+    policy = Policy(mode=Mode.CONSUMER, yanked=YankPolicy.ALLOW)
+    needs = targets(LINUX_313, policy=policy, build=None, registry=seen)
+    assert evaluate(bundle(**needs)).exit_code == 0
+
+
+def test_a_lock_with_only_an_undecided_wheel_is_unknown() -> None:
+    seen = registry(listed(record(PURE, requires_python=">=3.13.2"), LINUX))
+    needs = targets(LINUX_313, policy=CONSUMER, build=None, registry=seen)
+    report = evaluate(bundle(**needs, lock=locked(PURE)))
+    assert states(report)["compatibility"] == "compatible"
+    assert states(report)["consumer"] == "unknown"
+    assert finding(report, "TARGET_UNDECIDED").axis is Axis.CONSUMER
+
+
+def test_a_lock_is_not_judged_for_a_target_that_no_listed_wheel_serves() -> None:
+    needs = targets(LINUX_313, policy=CONSUMER, build=None, registry=registry(listed(OLD_PURE)))
+    report = evaluate(bundle(**needs, lock=locked(PURE)))
+    assert codes(report) == ["TARGET_UNCOVERED"]
+    assert states(report)["consumer"] == "deferred"
+
+
+def test_every_wheel_that_serves_a_target_must_be_verified() -> None:
+    digest = "a" * 64
+    pure, linux = record(PURE, sha256=digest), record(LINUX, sha256=digest)
+    seen = registry(listed(pure, linux))
+    needs = targets(LINUX_313, policy=Policy(verify_content=True), registry=seen)
+    report = evaluate(bundle(**needs, build=built(pure)))
+    assert (states(report)["content"], report.exit_code) == ("unknown", 2)
+    assert finding(report, "CONTENT_UNVERIFIED").ids == (LINUX,)
+    assert evaluate(bundle(**needs, build=built(pure, linux))).exit_code == 0
+
+
 def test_requires_python_that_splits_micro_releases_is_undecided() -> None:
     seen = registry(listed(record(PURE, requires_python=">=3.13.2")))
     report = evaluate(bundle(**targets(LINUX_313), build=built(PURE), registry=seen))
@@ -493,6 +571,14 @@ def test_an_incomplete_profile_is_unknown_and_never_vacuously_listed() -> None:
     assert codes(report) == ["TARGET_PROFILE_INCOMPLETE"]
     with_lock = evaluate(bundle(**targets(Target("mystery", "3.13", ())), lock=locked(MAC, LINUX)))
     assert states(with_lock)["consumer"] == "unknown"
+
+
+def test_a_deferred_target_does_not_hide_an_unknown_one() -> None:
+    items = (WINDOWS_313, Target("mystery", "3.13", ()))
+    report = evaluate(bundle(**targets(*items), build=built(LINUX), registry=registry(listed())))
+    assert codes(report, "gap") == ["BUILD_GAP"]
+    assert states(report)["compatibility"] == "unknown"
+    assert report.exit_code == 2
 
 
 def test_targets_without_a_registry_are_unknown() -> None:

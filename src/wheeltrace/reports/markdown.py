@@ -89,6 +89,21 @@ def render_explanation(report: Report) -> str:
     return "\n".join([*lines, "", LISTING_LIMIT])
 
 
+def render_code(name: str) -> str:
+    text = CATALOGUE[name]
+    return "\n".join(
+        [
+            f"### {code(name)}",
+            "",
+            markdown(text.summary),
+            "",
+            f"- **Basis:** {markdown(text.basis)}",
+            f"- **Limit:** {markdown(text.limit)}",
+            f"- **Next check:** {markdown(text.next_check)}",
+        ]
+    )
+
+
 def render_diff(diff: Diff) -> str:
     if not diff.comparable:
         return f"## WheelTrace diff\n\nNot comparable: {code(diff.reason or 'unknown')}"

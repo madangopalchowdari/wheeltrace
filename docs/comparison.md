@@ -61,3 +61,4 @@ not reproduced them, because PyPI's present data does not show the past.
 | [claude-agent-sdk-python #687](https://github.com/anthropics/claude-agent-sdk-python/issues/687) | closed | One platform's wheel was published and others were missing |
 | [RapidFuzz #478](https://github.com/rapidfuzz/RapidFuzz/issues/478) | closed | Wheels for one Python version were missing |
 | [uv #19508](https://github.com/astral-sh/uv/issues/19508) | open | A lock was made while an upload was running |
+| [PyPI discussion, post 33](https://discuss.python.org/t/restricting-open-ended-releases-on-pypi/43566/33) | open | A participant writing for Poetry says that its users report wheels missing from lock files. Wheels added to a release later are the cause |

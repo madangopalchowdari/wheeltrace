@@ -81,6 +81,16 @@ class _Need:
             return [] if record is None else [record]
         return tag_matches(self.target, files.values())
 
+    def fits(self, record: FileRecord) -> PythonMatch:
+        """Whether a listed file that meets this need by name or tags also admits its Python."""
+        if self.target is None:
+            return PythonMatch.YES
+        return python_match(record.requires_python, self.target.python)
+
+    def served_by(self, listed: Files) -> list[FileRecord]:
+        """Listed files that may serve this need. Only the registry records Requires-Python."""
+        return [r for r in self.met_by(listed) if self.fits(r) is not PythonMatch.NO]
+
 
 @dataclass(frozen=True, slots=True)
 class _Seen:
@@ -220,6 +230,33 @@ def _unbuilt(context: _Context) -> tuple[_Need, ...]:
     return tuple(need for need in context.needs if not need.met_by(files))
 
 
+def _candidates(context: _Context, need: _Need, listed: Files) -> list[FileRecord]:
+    """Listed files that may serve a need under the yank policy.
+
+    When yanks are not allowed, a yanked file counts only if nothing else serves. The
+    availability check then reports the yank, so later checks need not repeat it.
+    """
+    serving = need.served_by(listed)
+    if context.bundle.policy.yanked is YankPolicy.ALLOW:
+        return serving
+    return [record for record in serving if not record.yanked] or serving
+
+
+def _is_listed(context: _Context, need: _Need, listed: Files) -> bool:
+    """A target that no listed wheel serves is still awaited while a built one is unlisted.
+
+    Once every built candidate is listed, waiting cannot help. The need then counts as
+    listed, and the compatibility check reports that nothing fits.
+    """
+    if not need.met_by(listed):
+        return False
+    if need.served_by(listed):
+        return True
+    build = context.bundle.build
+    built = {record.filename: record for record in build.files} if build else {}
+    return all(record.filename in listed for record in need.met_by(built))
+
+
 def _listing(context: _Context, unbuilt: tuple[_Need, ...]) -> tuple[State, tuple[str, ...]]:
     """Listing state shared by the publisher and availability axes, with its finding."""
     axis = Axis.PUBLISHER if context.publisher_mode else Axis.AVAILABILITY
@@ -238,7 +275,9 @@ def _listing(context: _Context, unbuilt: tuple[_Need, ...]) -> tuple[State, tupl
     if not context.needs:  # only incomplete targets: "nothing missing" would be vacuous
         return State.UNKNOWN, ()
 
-    missing = tuple(sorted(need.id for need in context.needs if not need.met_by(latest.files)))
+    missing = tuple(
+        sorted(need.id for need in context.needs if not _is_listed(context, need, latest.files))
+    )
     if not missing:
         return State.LISTED, ()
     if latest.unobserved:
@@ -294,7 +333,7 @@ def _availability(context: _Context, listing: State, unlisted: tuple[str, ...]) 
     yanked = []
     if latest is not None:
         for need in context.needs:
-            records = need.met_by(latest.files)
+            records = need.served_by(latest.files)
             if records and all(record.yanked for record in records):
                 yanked.append(need.id)
     if latest is not None and yanked:
@@ -329,15 +368,14 @@ def _content(context: _Context) -> State:
     unverified: set[str] = set()
     compared = False
     for need in context.needs:
-        listed = need.met_by(latest.files)
+        listed = need.served_by(latest.files)
         pairs = [
             (record, baseline[record.filename])
             for record in listed
             for baseline in baselines
             if record.filename in baseline
         ]
-        if listed and not pairs:
-            unverified.add(need.id)
+        unverified |= {r.filename for r in listed} - {remote.filename for remote, _ in pairs}
         for remote, local in pairs:
             compared = True
             sizes_differ = None not in (remote.size, local.size) and remote.size != local.size
@@ -377,8 +415,8 @@ def _compatibility(context: _Context, listing: State) -> State:
     for need in context.needs:
         if need.target is None:
             continue
-        python = need.target.python
-        answers = {python_match(r.requires_python, python) for r in need.met_by(latest.files)}
+        records = _candidates(context, need, latest.files) or need.met_by(latest.files)
+        answers = {need.fits(record) for record in records}
         if PythonMatch.YES in answers:
             continue
         if PythonMatch.UNDECIDED in answers:
@@ -386,9 +424,10 @@ def _compatibility(context: _Context, listing: State) -> State:
         else:
             (source_only if has_sdist else uncovered).append(need.id)
 
-    if (uncovered or source_only) and listing in (State.PENDING, State.DEFERRED):
+    waiting = bool(uncovered or source_only) and listing in (State.PENDING, State.DEFERRED)
+    if waiting:
         # More wheels may still arrive, or were never built. The publisher state says which.
-        return State.DEFERRED
+        uncovered, source_only = [], []
     at = [latest.index]
     if uncovered:
         context.add("TARGET_UNCOVERED", Axis.COMPATIBILITY, Severity.GAP, uncovered, at)
@@ -399,6 +438,8 @@ def _compatibility(context: _Context, listing: State) -> State:
     incomplete = any(not target.tags for target in context.bundle.requirements.targets)
     if undecided or incomplete:
         return State.UNKNOWN
+    if waiting:
+        return State.DEFERRED
     if uncovered:
         return State.UNCOVERED
     return State.SOURCE_ONLY if source_only else State.COMPATIBLE
@@ -435,15 +476,29 @@ def _consumer(context: _Context, publisher: State, unlisted: tuple[str, ...]) ->
         return State.UNKNOWN
     if unlisted or (context.publisher_mode and publisher is not State.LISTED):
         return State.DEFERRED
+    if not all(need.served_by(latest.files) for need in context.needs):
+        return State.DEFERRED  # the compatibility check reports the target nothing serves
 
-    omitted = [need for need in context.needs if not need.met_by(locked)]
+    # Judge locked files by the registry's Requires-Python, because locks do not record it.
+    omitted: list[_Need] = []
+    undecided = False
+    for need in context.needs:
+        candidates = _candidates(context, need, latest.files)
+        fits = {need.fits(record) for record in candidates if record.filename in locked}
+        if not fits:
+            omitted.append(need)
+        elif PythonMatch.YES not in fits:
+            undecided = True
+            if any(need.fits(record) is PythonMatch.YES for record in candidates):
+                # Otherwise the compatibility check has already reported this target.
+                context.add("TARGET_UNDECIDED", axis, Severity.INCONCLUSIVE, [need.id], at)
     if not omitted:
-        return State.COVERED
+        return State.UNKNOWN if undecided else State.COVERED
     ruled_out = set(lock.excluded)
     excluded = {
         need.id
         for need in omitted
-        if all(record.filename in ruled_out for record in need.met_by(latest.files))
+        if all(r.filename in ruled_out for r in _candidates(context, need, latest.files))
     }
     unexplained = {need.id for need in omitted} - excluded
     # A deliberate omission is acceptable for a listed file. It is never acceptable for a
@@ -461,6 +516,9 @@ def _consumer(context: _Context, publisher: State, unlisted: tuple[str, ...]) ->
         return State.UNKNOWN
     if unexplained:
         context.add("LOCK_GAP", axis, Severity.GAP, unexplained, at)
+    if undecided:
+        return State.UNKNOWN
+    if unexplained:
         return State.LOCK_GAP
     return State.EXCLUDED if excluded - accepted else State.COVERED
 
@@ -494,7 +552,7 @@ def _notes(context: _Context, unlisted: tuple[str, ...]) -> None:
         for need in context.needs:
             absent_at_deadline = False
             for seen in context.seen:
-                if need.met_by(seen.files):
+                if _is_listed(context, need, seen.files):
                     if absent_at_deadline:
                         late.setdefault(seen.index, []).append(need.id)
                     break

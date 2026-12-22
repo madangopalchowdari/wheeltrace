@@ -33,6 +33,8 @@ private or hostile. Codes are stable. Hints may change.
 | `file_not_found`, `is_a_directory`, `permission_denied`, `unreadable_file` | The path cannot be read. |
 | `file_too_large` | The file is over the [limit](schemas.md#limits). |
 | `output_exists` | The output exists. Choose a new path or add `--force`. |
+| `output_is_input` | An output would replace a file that the command reads. `--force` does not allow this. |
+| `same_output` | `--save` and `--output` name the same file. |
 | `output_directory_missing` | The output's folder does not exist. |
 | `write_failed` | Writing failed, for example because the disk is full. Nothing was left behind. |
 | `unsafe_path` | `tags_file` points outside the manifest's folder. |

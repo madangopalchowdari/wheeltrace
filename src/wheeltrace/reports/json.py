@@ -10,6 +10,7 @@ from wheeltrace.formats.migrations import DIFF, ERROR, REPORT
 from wheeltrace.formats.strict import encode_json
 
 EXPLANATION = "wheeltrace.explanation"
+CODE = "wheeltrace.code"
 
 
 def _finding(finding: Finding) -> dict[str, object]:
@@ -26,6 +27,21 @@ def _finding(finding: Finding) -> dict[str, object]:
         "limit": text.limit,
         "next_check": text.next_check,
     }
+
+
+def render_code(name: str) -> str:
+    text = CATALOGUE[name]
+    return encode_json(
+        {
+            "schema": CODE,
+            "schema_version": 1,
+            "code": name,
+            "summary": text.summary,
+            "basis": text.basis,
+            "limit": text.limit,
+            "next_check": text.next_check,
+        }
+    )
 
 
 def _compact(decision: CompactDecision | None) -> dict[str, object] | None:

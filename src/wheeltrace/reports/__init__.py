@@ -35,3 +35,8 @@ def render(report: Report | Diff | CompactDecision, format: Format | str = Forma
 def explain(report: Report, format: Format | str = Format.TEXT) -> str:
     """Return the next safe manual check, with its basis, evidence and limits."""
     return str(_RENDERERS[Format(format)].render_explanation(report))
+
+
+def explain_code(code: str, format: Format | str = Format.TEXT) -> str:
+    """Describe one finding code from the catalogue. Raises KeyError for an unknown code."""
+    return str(_RENDERERS[Format(format)].render_code(code))

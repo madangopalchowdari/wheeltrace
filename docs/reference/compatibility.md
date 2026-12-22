@@ -4,10 +4,10 @@
 
 | System | Python | Tests | When |
 | --- | --- | --- | --- |
-| macOS 27.3, Apple silicon | 3.12.16, 3.13.18, 3.14.10, 3.15.3 | full suite, 774 passed on each | 2026-12-22 |
+| macOS 27.3, Apple silicon | 3.12.16, 3.13.18, 3.14.10, 3.15.3 | full suite, 795 passed on each | 2026-12-23 |
 | macOS 27.3, Apple silicon | 3.12.16, 3.13.18, 3.15.3 | wheel and source distribution installed in clean environments | 2026-12-22 |
-| macOS 27.3, Apple silicon | 3.16.0a2, experimental | suite without the packaging and workflow tests, 766 passed | 2026-12-22 |
-| macOS 27.3, Apple silicon | 3.12.16 with packaging 26.1 and urllib3 2.5.0 | suite without the packaging tests, 769 passed | 2026-12-22 |
+| macOS 27.3, Apple silicon | 3.16.0a2, experimental | suite without the packaging tests, 787 passed | 2026-12-23 |
+| macOS 27.3, Apple silicon | 3.12.16 with packaging 26.1 and urllib3 2.5.0 | suite without the packaging tests, 790 passed | 2026-12-23 |
 | Linux x86_64, Ubuntu 24.04 | 3.12, 3.13, 3.14, 3.15 | full suite in [CI](https://github.com/madangopalchowdari/wheeltrace/actions/runs/51124818274) | 2026-12-22 |
 | Windows x64, Server 2025 | 3.12, 3.15 | full suite in CI, 11 tests for other systems skipped | 2026-12-22 |
 

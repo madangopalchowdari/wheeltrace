@@ -1,6 +1,6 @@
 # Release evidence for 0.1.0rc1
 
-Measured on 2026-12-22 on one machine: MacBook Pro, Apple M5 Pro, 48 GB, macOS 27.3. The
+Measured on 2026-12-23 on one machine: MacBook Pro, Apple M5 Pro, 48 GB, macOS 27.3. The
 section on CI has its own source. No package was published.
 
 ## Tests
@@ -8,14 +8,17 @@ section on CI has its own source. No package was published.
 | Check | Result |
 | --- | --- |
 | Supplied acceptance cases | 34 of 34, with exact output and exit code |
-| Full suite on Python 3.12, 3.13, 3.14 and 3.15 | 774 passed, 1 skipped (the live test) on each |
-| Full suite from the unpacked source distribution, Python 3.12 | 774 passed, 1 skipped |
+| Full suite on Python 3.12, 3.13, 3.14 and 3.15 | 795 passed, 1 skipped (the live test) on each |
+| Full suite from the unpacked source distribution, Python 3.12 | 795 passed, 1 skipped |
 | Live test against pypi.org | 1 passed, run separately |
-| Coverage with branches | 98.26% overall, 100% of `domain/verdicts.py` (371 statements, 186 branches) |
+| Coverage with branches | 98.35% overall, 100% of `domain/verdicts.py` (407 statements, 208 branches) |
 | `ruff format --check`, `ruff check`, `mypy --strict` | no findings |
 | `mkdocs build --strict` | no warnings |
 | `twine check --strict` | both files passed |
-| Mutated input: 30000 evidence documents and 8000 locks, fixed seed, one run | no unexpected exception |
+| Mutated input: 30000 evidence documents and 8000 locks, fixed seed, one run on 2026-12-22 | no unexpected exception |
+| Random targets against a separately written rule, 100000 cases, one run | no disagreement |
+| Random redacted bundles with targets, 20000 cases, one run | every verdict kept, no refusal |
+| Property tests with 80 seeds, 8 at a time | all passed |
 
 No line or branch is excluded from coverage except `TYPE_CHECKING` blocks, overloads and protocol
 bodies.
@@ -49,8 +52,8 @@ includes reading, deciding and JSON output, and excludes starting Python.
 
 | Files per record | Median time | Slowest | Peak memory of Python objects |
 | --- | --- | --- | --- |
-| 1000 | 0.026 s | 0.026 s | 2.2 MiB |
-| 10000 | 0.264 s | 0.265 s | 23.2 MiB |
+| 1000 | 0.029 s | 0.031 s | 2.2 MiB |
+| 10000 | 0.318 s | 0.376 s | 23.2 MiB |
 
 The proposed budget is 2 s and 128 MiB for 10000. It is not enforced, because it has not been
 calibrated on CI machines.
@@ -71,7 +74,13 @@ another hatchling version.
 - A build gap before the deadline gave exit 2 instead of 1.
 - A declared target that the lock excludes was reported as covered.
 
-Each has a regression test.
+An audit of the finished code on 2026-12-23 found more. Six defects could give a wrong verdict for
+declared targets, and four of those could pass a release that should not pass. The earlier tests
+missed them because the random evidence never contained targets or `Requires-Python`. It does now.
+`CHANGELOG.md` lists them. The audit also found that a property test discarded
+most of its input and failed at random on a busy machine.
+
+Each defect has a regression test.
 
 ## Accessibility
 

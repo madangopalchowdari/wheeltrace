@@ -2,11 +2,10 @@
 
 from __future__ import annotations
 
-from collections.abc import Callable
 from dataclasses import dataclass, replace
 
 from wheeltrace.adapters.clock import format_utc
-from wheeltrace.adapters.protocols import Clock, RegistrySource
+from wheeltrace.adapters.protocols import Clock, RegistrySource, ResultSink
 from wheeltrace.domain.models import (
     Axis,
     EvidenceBundle,
@@ -50,7 +49,7 @@ def watch(
     clock: Clock,
     schedule: Schedule,
     base_offset_ms: int = 0,
-    progress: Callable[[Report], None] = lambda _: None,
+    progress: ResultSink = lambda _: None,
 ) -> EvidenceBundle:
     """Return the bundle with its timeline. An interrupted run keeps what it has seen."""
     started_at = format_utc(clock.utc())

@@ -103,6 +103,14 @@ def render_explanation(report: Report) -> str:
     return "\n".join([*lines, "", LISTING_LIMIT])
 
 
+def render_code(name: str) -> str:
+    text = CATALOGUE[name]
+    return (
+        f"{name}\n  What:       {text.summary}\n  Basis:      {text.basis}"
+        f"\n  Limit:      {text.limit}\n  Next check: {text.next_check}"
+    )
+
+
 def evidence_reference(report: Report, finding: Finding) -> str:
     parts = []
     if finding.observations:

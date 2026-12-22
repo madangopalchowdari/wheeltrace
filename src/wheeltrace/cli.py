@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import argparse
 import os
+import re
 import signal
 import sys
 from collections.abc import Callable, Sequence
@@ -108,6 +109,26 @@ def _claim(path: Path | None, option: str, force: bool) -> None:
             ensure_absent(path, force)
         except FileProblem as problem:
             raise Problem(problem.code, option, _output_hint(problem.code)) from None
+
+
+def _same_file(left: Path, right: Path) -> bool:
+    try:
+        return left.samefile(right)  # also true for links and other spellings
+    except (OSError, ValueError):
+        return os.path.realpath(left) == os.path.realpath(right)
+
+
+def _protect(args: argparse.Namespace) -> None:
+    """Refuse an output that would replace an input or another output, even with --force."""
+    outputs = [(f"--{name}", getattr(args, name)) for name in ("save", "output")]
+    outputs = [(option, path) for option, path in outputs if path is not None]
+    for option, path in outputs:
+        for name in ("config", "build", "registry", "lock", "bundle", "before", "after"):
+            source = getattr(args, name, None)
+            if source is not None and _same_file(source, path):
+                raise Problem("output_is_input", option, "choose a path that is not an input")
+    if len(outputs) == 2 and _same_file(outputs[0][1], outputs[1][1]):
+        raise Problem("same_output", "--output", "the evidence and the report need two files")
 
 
 def _read(path: Path, option: str, limit: int = MAX_DOCUMENT_BYTES) -> bytes:
@@ -295,6 +316,7 @@ def _check(args: argparse.Namespace) -> int:
         raise Problem("unexpected_build", "--build", "consumer mode does not assess a build")
     manifest = _manifest(args.config)
     _claim(args.save, "--save", args.force)
+    _claim(args.output, "--output", args.force)
     bundle = assemble(
         manifest,
         mode,
@@ -399,14 +421,9 @@ def _replay(args: argparse.Namespace) -> int:
 
 def _explain(args: argparse.Namespace) -> int:
     if args.code is not None:
-        explanation = CATALOGUE.get(args.code)
-        if explanation is None:
+        if args.code not in CATALOGUE:
             raise Problem("unknown_code", "--code", "codes are listed in docs/reference/codes.md")
-        _emit(
-            args,
-            f"{args.code}\n  What:       {explanation.summary}\n  Basis:      {explanation.basis}"
-            f"\n  Limit:      {explanation.limit}\n  Next check: {explanation.next_check}",
-        )
+        _emit(args, reports.explain_code(args.code, args.format))
         return 0
     if args.bundle is None:
         raise Problem("missing_argument", "bundle", "give a bundle or --code")
@@ -451,7 +468,7 @@ def _export(args: argparse.Namespace) -> int:
 
 def _bounded(low: int, high: int) -> Callable[[str], int]:
     def convert(value: str) -> int:
-        if not (value.isascii() and value.isdigit()) or not low <= int(value[:12]) <= high:
+        if not re.fullmatch("[0-9]{1,12}", value) or not low <= int(value) <= high:
             raise argparse.ArgumentTypeError(f"use a whole number from {low} to {high}")
         return int(value)
 
@@ -617,6 +634,7 @@ def build_parser() -> argparse.ArgumentParser:
 def main(argv: Sequence[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
     try:
+        _protect(args)
         return int(args.run(args))
     except EvidenceError as error:
         problem = Problem(error.code, error.path, error.hint)
