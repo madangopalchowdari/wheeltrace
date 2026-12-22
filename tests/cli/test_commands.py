@@ -104,11 +104,11 @@ def test_tags_file_is_read_relative_to_the_manifest(
     config.write_text(config.read_text("utf-8") + entry, "utf-8")
     assert "file_not_found (tags_file)" in run("validate", "--config", config).err
     if os.name != "nt":
-        (tmp_path / "outside.txt").write_text("py3-none-any")
+        (tmp_path / "outside.txt").write_text("py3-none-any", encoding="utf-8")
         (workspace / "tags.txt").symlink_to(tmp_path / "outside.txt")
         assert "unsafe_path" in run("validate", "--config", config).err
         (workspace / "tags.txt").unlink()
-    (workspace / "tags.txt").write_text("py3-none-any\n")
+    (workspace / "tags.txt").write_text("py3-none-any\n", encoding="utf-8")
     assert run("validate", "--config", config).code == 0
 
 
@@ -319,7 +319,9 @@ def test_check_input_problems(
 
 def test_check_refuses_evidence_about_another_release(run: Run, workspace: Path) -> None:
     config = workspace / "other.toml"
-    config.write_text('schema=1\nproject="demo"\nversion="2.0"\nexpected=["demo-2.0.tar.gz"]\n')
+    config.write_text(
+        'schema=1\nproject="demo"\nversion="2.0"\nexpected=["demo-2.0.tar.gz"]\n', encoding="utf-8"
+    )
     result = run("check", "--config", config, "--registry", workspace / "registry.json")
     assert (result.code, result.out) == (2, "")
     assert "different_release" in result.err
@@ -329,7 +331,7 @@ def consumer(run: Run, folder: Path, lock: str, *expected: str) -> dict[str, obj
     """Check a sanitized real lock against a snapshot that lists everything."""
     names = ", ".join(f'"{name}"' for name in expected)
     (folder / "pkg.toml").write_text(
-        f'schema=1\nproject="demo-pkg"\nversion="3.0.2"\nexpected=[{names}]\n'
+        f'schema=1\nproject="demo-pkg"\nversion="3.0.2"\nexpected=[{names}]\n', encoding="utf-8"
     )
     from support import classify  # the shared builder is fixed to another project
 
@@ -343,7 +345,8 @@ def consumer(run: Run, folder: Path, lock: str, *expected: str) -> dict[str, obj
     files |= {name: classify(name, subject) for name in expected if name not in files}
     snapshot = registry(replace(listed(), files=tuple(files.values())))
     (folder / "pkg.json").write_text(
-        dump_partial(PartialEvidence("wheeltrace.registry", subject, registry=snapshot))
+        dump_partial(PartialEvidence("wheeltrace.registry", subject, registry=snapshot)),
+        encoding="utf-8",
     )
     target = folder / ("pylock.toml" if "pylock" in lock else "uv.lock")
     shutil.copy(FIXTURES / "locks" / lock, target)
@@ -404,7 +407,7 @@ def test_replay_of_invalid_input(run: Run, workspace: Path) -> None:
         assert (result.code, result.out) == (2, unknown)
         assert result.err.startswith("wheeltrace: invalid evidence: ")
         assert path.read_bytes() == data
-    path.write_text('{"schema":"wheeltrace.evidence","schema_version":9}')
+    path.write_text('{"schema":"wheeltrace.evidence","schema_version":9}', encoding="utf-8")
     result = run("replay", path, "--format", "json")
     assert (result.code, json.loads(result.out)["code"]) == (2, "unsupported_schema_version")
     missing = run("replay", workspace / "missing.json")
@@ -481,12 +484,12 @@ def test_color_needs_a_terminal_and_permission(
 
 def test_an_existing_output_is_refused_before_anything_is_saved(run: Run, workspace: Path) -> None:
     taken, saved = workspace / "taken.txt", workspace / "saved.json"
-    taken.write_text("keep")
+    taken.write_text("keep", encoding="utf-8")
     result = run("check", "--config", workspace / "wheeltrace.toml", "--save", saved,
                  "--output", taken)  # fmt: skip
     assert (result.code, result.out) == (2, "")
     assert "output_exists (--output)" in result.err
-    assert taken.read_text() == "keep"
+    assert taken.read_text("utf-8") == "keep"
     assert not saved.exists()
 
 

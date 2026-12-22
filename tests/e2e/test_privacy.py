@@ -38,13 +38,15 @@ def incident(
     (folder / "wheeltrace.toml").write_text(
         f'schema=1\nproject="{PROJECT}"\nversion="{VERSION}"\nexpected=["{WHEEL}","{OTHER}"]\n'
         "[policy]\nverify_content=true\n"
-        '[[targets]]\nid="secret-target"\npython="3.13"\nplatform="macosx_14_0_arm64"\n'
+        '[[targets]]\nid="secret-target"\npython="3.13"\nplatform="macosx_14_0_arm64"\n',
+        encoding="utf-8",
     )
     (folder / "uv.lock").write_text(
         'version = 1\nrevision = 5\nrequires-python = ">=3.13"\n'
         f'[[package]]\nname = "{PROJECT}"\nversion = "{VERSION}"\n'
         'source = { registry = "https://pypi.org/simple" }\n'
-        f'wheels = [{{ url = "https://files.pythonhosted.org/{USER}/{OTHER}" }}]\n'
+        f'wheels = [{{ url = "https://files.pythonhosted.org/{USER}/{OTHER}" }}]\n',
+        encoding="utf-8",
     )
     entries = [
         pypi_file(OTHER, digests={"sha256": "d00dfeed" * 8}, requires_python=MARKUP,
@@ -119,16 +121,18 @@ def test_diagnostics_never_repeat_hostile_input(run: Run, incident: Path) -> Non
         {"v": 1, "origin": "synthetic", "expected": [f"::error::{TOKEN}"]},
     ]
     for document in documents:
-        path.write_text(json.dumps(document))
+        path.write_text(json.dumps(document), encoding="utf-8")
         for command in ("replay", "explain", "export"):
             extra = ("--redact",) if command == "export" else ()
             result = run(command, path, *extra)
             assert result.code == 2
             assert_clean(result.out + result.err)
     config = incident / "bad.toml"
-    config.write_text(f'schema = 1\nproject = "{TOKEN} \\u001b[31m"\nversion = "{USER}"')
+    config.write_text(
+        f'schema = 1\nproject = "{TOKEN} \\u001b[31m"\nversion = "{USER}"', encoding="utf-8"
+    )
     assert_clean(run("validate", "--config", config).err)
-    config.write_text(f"schema = {TOKEN}")
+    config.write_text(f"schema = {TOKEN}", encoding="utf-8")
     assert_clean(run("validate", "--config", config).err)
 
 

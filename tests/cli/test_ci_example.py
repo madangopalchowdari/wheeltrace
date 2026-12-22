@@ -58,10 +58,15 @@ def test_only_sanitized_files_are_shared(tmp_path: Path) -> None:
     share = tmp_path / "share"
     assert {item.name for item in share.iterdir()} == {"evidence.redacted.json", "report.md"}
     texts = [item.read_text("utf-8") for item in share.iterdir()]
-    for text in [*texts, result.stdout, result.stderr, (tmp_path / "summary.md").read_text()]:
+    for text in [
+        *texts,
+        result.stdout,
+        result.stderr,
+        (tmp_path / "summary.md").read_text("utf-8"),
+    ]:
         assert "demo-1.0" not in text
         assert str(tmp_path) not in text
-    bundle = json.loads((share / "evidence.redacted.json").read_text())
+    bundle = json.loads((share / "evidence.redacted.json").read_text("utf-8"))
     assert bundle["project"] == "withheld"
     assert wheeltrace.evaluate(wheeltrace.load_bundle(json.dumps(bundle).encode())).exit_code == 1
 

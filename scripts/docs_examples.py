@@ -36,7 +36,7 @@ def workspace() -> Iterator[None]:
         work = Path(folder) / "incident"
         shutil.copytree(EXAMPLES, work)
         (work / "dist").mkdir()
-        for name in re.findall(r'^  "(.+)",$', (work / "wheeltrace.toml").read_text(), re.M):
+        for name in re.findall(r'^  "(.+)",$', (work / "wheeltrace.toml").read_text("utf-8"), re.M):
             (work / "dist" / name).write_bytes(b"placeholder")
         before = Path.cwd()
         os.chdir(work)

@@ -34,7 +34,11 @@ jobs:
       - run: uv run ruff format --check .
       - run: uv run ruff check .
       - run: uv run mypy --strict src/wheeltrace
-      - run: uv run pytest -q tests/acceptance tests/unit tests/property
+      # Windows does not read files as UTF-8 by default before Python 3.15. Notice it here.
+      - name: Fast tests, with an error for every unstated file encoding
+        env:
+          PYTHONWARNDEFAULTENCODING: "1"
+        run: uv run pytest -q -W error::EncodingWarning tests --ignore=tests/packaging
 
   tests:
     name: ${{ matrix.os }}, Python ${{ matrix.python }}

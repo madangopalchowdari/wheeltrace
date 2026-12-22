@@ -69,7 +69,9 @@ def test_every_page_is_in_the_menu() -> None:
 def test_every_error_code_is_documented() -> None:
     documented = set()
     for name in ("error-codes.md", "locks.md"):
-        documented |= set(re.findall(r"`([a-z_]+)`", (ROOT / "docs/reference" / name).read_text()))
+        documented |= set(
+            re.findall(r"`([a-z_]+)`", (ROOT / "docs/reference" / name).read_text("utf-8"))
+        )
     raised = re.compile(
         r"(?:EvidenceError|Problem|ExportRefused|TransportError|Declined|_Rejected|_failed)"
         r'\(\s*"([a-z_]+)"'
@@ -97,7 +99,9 @@ def test_the_concepts_table_matches_the_engine() -> None:
 
 def test_json_and_toml_blocks_parse() -> None:
     for page in PAGES:
-        for kind, block in re.findall(r"^```(json|toml)\n(.*?)^```", page.read_text(), re.M | re.S):
+        for kind, block in re.findall(
+            r"^```(json|toml)\n(.*?)^```", page.read_text("utf-8"), re.M | re.S
+        ):
             json.loads(block) if kind == "json" else tomllib.loads(block)
 
 

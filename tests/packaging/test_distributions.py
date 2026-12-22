@@ -109,7 +109,8 @@ def test_the_public_api_is_typed_for_users(installed: Path, tmp_path: Path) -> N
         "report: Report = evaluate(bundle)\n"
         "diff: Diff = compare(bundle, bundle)\n"
         'text: str = render(report, "markdown") + explain(report) + render(diff)\n'
-        "code: int = report.exit_code\n"
+        "code: int = report.exit_code\n",
+        encoding="utf-8",
     )
     shutil.copy(ROOT / "fixtures" / "late.json", tmp_path)
     call(installed, "use.py", cwd=tmp_path)

@@ -58,12 +58,12 @@ def test_a_write_is_private_and_leaves_nothing_behind(tmp_path: Path) -> None:
 
 def test_an_existing_file_or_dangling_link_is_kept(tmp_path: Path) -> None:
     path = tmp_path / "out"
-    path.write_text("keep")
+    path.write_text("keep", encoding="utf-8")
     with pytest.raises(FileProblem, match="output_exists"):
         write_atomic(path, "new")
-    assert path.read_text() == "keep"
+    assert path.read_text("utf-8") == "keep"
     write_atomic(path, "new", force=True)
-    assert path.read_text() == "new"
+    assert path.read_text("utf-8") == "new"
     if os.name == "posix":
         (tmp_path / "link").symlink_to(tmp_path / "nowhere")
         with pytest.raises(FileProblem, match="output_exists"):
@@ -84,13 +84,13 @@ def test_a_file_that_appears_during_the_write_wins(
     real = os.link
 
     def racing(source: Path, target: Path) -> None:
-        path.write_text("theirs")
+        path.write_text("theirs", encoding="utf-8")
         real(source, target)
 
     monkeypatch.setattr(os, "link", racing)
     with pytest.raises(FileProblem, match="output_exists"):
         write_atomic(path, "ours")
-    assert path.read_text() == "theirs"
+    assert path.read_text("utf-8") == "theirs"
     assert leftovers(tmp_path) == []
 
 
@@ -103,7 +103,7 @@ def test_a_file_system_without_hard_links_works(
 
     monkeypatch.setattr(os, "link", unsupported)
     write_atomic(tmp_path / "out", "x")
-    assert (tmp_path / "out").read_text() == "x"
+    assert (tmp_path / "out").read_text("utf-8") == "x"
     assert leftovers(tmp_path) == []
 
 
@@ -122,9 +122,9 @@ def test_a_failed_write_changes_nothing(
         raise raised
 
     path = tmp_path / "out"
-    path.write_text("keep")
+    path.write_text("keep", encoding="utf-8")
     monkeypatch.setattr(files, "_publish", refuse)
     with pytest.raises(FileProblem, match=code):
         write_atomic(path, "new", force=True)
-    assert path.read_text() == "keep"
+    assert path.read_text("utf-8") == "keep"
     assert leftovers(tmp_path) == []
