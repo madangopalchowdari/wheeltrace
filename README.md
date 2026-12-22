@@ -129,5 +129,4 @@ most, and [this recipe](docs/recipes/report-an-issue.md) shows how to file one w
 
 ## License
 
-MIT is proposed. The copyright holder is not confirmed yet, which blocks a release. See
-[LICENSE](LICENSE).
+[MIT](LICENSE). Copyright (c) 2027 Madan Gopal Chowdari.

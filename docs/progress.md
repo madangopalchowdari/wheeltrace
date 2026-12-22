@@ -19,7 +19,7 @@ The source is public at <https://github.com/madangopalchowdari/wheeltrace>. No p
 
 ## Blocked on the owner
 
-Copyright holder, package name, security contact, conduct contact and publishing rights. The
+Package name, security contact, conduct contact and publishing rights. The
 [checklist](release/checklist.md) has the details.
 
 ## Next steps

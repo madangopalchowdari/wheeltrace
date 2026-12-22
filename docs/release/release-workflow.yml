@@ -1,6 +1,6 @@
 # INACTIVE TEMPLATE. GitHub does not run files outside .github/workflows.
 #
-# Before activating it, the owner must confirm: the package name, the copyright holder, the
+# Before activating it, the owner must confirm: the package name, the
 # repository, a security contact, and a PyPI Trusted Publisher bound to this repository, this file
 # name and the environment "pypi". The environment must require a reviewer. No token is needed.
 # See docs/release/checklist.md. Then copy this file to .github/workflows/release.yml.

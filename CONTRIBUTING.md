@@ -140,5 +140,4 @@ Keep one topic per pull request. Describe the problem, not only the change. A re
 - [ ] Schemas and golden files still read old evidence.
 - [ ] New dependencies have a decision record.
 
-By contributing you agree that your work is published under the license of the project, once the
-owner has confirmed it.
+By contributing you agree that your work is published under the project's [MIT license](LICENSE).

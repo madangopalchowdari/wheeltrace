@@ -4,7 +4,7 @@
 
 ## Owner decisions
 
-- [ ] *owner* Confirm the copyright holder in `LICENSE` and agree to MIT.
+- [x] *owner* Confirm the copyright holder in `LICENSE` and agree to MIT.
 - [ ] *owner* Confirm the name. On 2026-12-22 `https://pypi.org/pypi/wheeltrace/json` returned 404,
   so the name appears to be free. That is not a reservation, and PyPI can refuse a similar name.
 - [x] *owner* Create the public repository: <https://github.com/madangopalchowdari/wheeltrace>.
