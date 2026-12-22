@@ -9,7 +9,9 @@
   so the name appears to be free. That is not a reservation, and PyPI can refuse a similar name.
 - [x] *owner* Create the public repository: <https://github.com/madangopalchowdari/wheeltrace>.
 - [ ] *owner* Configure private vulnerability reporting and update `SECURITY.md`.
-- [ ] *owner* Name a contact in `CODE_OF_CONDUCT.md` and the people in `GOVERNANCE.md`.
+- [x] *owner* Name the release approver in `GOVERNANCE.md`. Confirmed on 2026-12-23. This names a
+  person. It does not approve a release.
+- [ ] *owner* Name a contact in `CODE_OF_CONDUCT.md`.
 - [ ] *owner* Replace `OWNER` and the commit id in `examples/ci/github-actions.yml`.
 
 ## Quality
@@ -18,7 +20,8 @@
 - [x] Coverage of at least 90% overall and 100% of the decision module, with branches
 - [x] Clean installation of the wheel and the source distribution on macOS
 - [x] Performance within the proposed budget on one machine
-- [x] CI has passed on Linux and Windows
+- [x] CI has passed on Linux, macOS and Windows
+- [x] The [regression suites](https://github.com/madangopalchowdari/wheeltrace-regression) match
 - [ ] *open* Privacy review by someone who did not write the code
 - [ ] *open* A new user follows the quickstart in five minutes, and a contributor adds a fixture in
   fifteen

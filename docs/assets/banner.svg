@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" role="img" aria-labelledby="t d">
+<title id="t">WheelTrace: where did the wheel go missing?</title>
+<desc id="d">Four files pass four stages. All four are promised and built. PyPI lists all but one, and the lock records only two of the listed files.</desc>
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b1530"/><stop offset="1" stop-color="#16305c"/></linearGradient></defs>
+<rect width="1200" height="420" rx="22" fill="url(#g)"/>
+<g stroke="#ffd43b" stroke-width="6" fill="none"><circle cx="92" cy="112" r="34"/><circle cx="92" cy="112" r="7" fill="#ffd43b"/>
+<line x1="100.8" y1="113.8" x2="122.4" y2="118.2" stroke-width="4"/>
+<line x1="97.0" y1="119.5" x2="109.1" y2="137.8" stroke-width="4"/>
+<line x1="90.2" y1="120.8" x2="85.8" y2="142.4" stroke-width="4"/>
+<line x1="84.5" y1="117.0" x2="66.2" y2="129.1" stroke-width="4"/>
+<line x1="83.2" y1="110.2" x2="61.6" y2="105.8" stroke-width="4"/>
+<line x1="87.0" y1="104.5" x2="74.9" y2="86.2" stroke-width="4"/>
+<line x1="93.8" y1="103.2" x2="98.2" y2="81.6" stroke-width="4"/>
+<line x1="99.5" y1="107.0" x2="117.8" y2="94.9" stroke-width="4"/>
+</g>
+<text x="148" y="131" font-family="ui-sans-serif,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="58" font-weight="700" fill="#fff">WheelTrace</text>
+<text x="58" y="214" font-family="ui-sans-serif,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="36" font-weight="600" fill="#ffd43b">Where did the</text>
+<text x="58" y="258" font-family="ui-sans-serif,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="36" font-weight="600" fill="#ffd43b">wheel go missing?</text>
+<text x="58" y="316" font-family="ui-sans-serif,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="22" fill="#c3d2ee">Replayable evidence for</text>
+<text x="58" y="346" font-family="ui-sans-serif,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="22" fill="#c3d2ee">Python release files</text>
+<text x="760" y="76" font-family="ui-sans-serif,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="19" font-weight="600" fill="#fff" text-anchor="middle">Promised</text>
+<text x="870" y="76" font-family="ui-sans-serif,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="19" font-weight="600" fill="#fff" text-anchor="middle">Built</text>
+<text x="980" y="76" font-family="ui-sans-serif,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="19" font-weight="600" fill="#fff" text-anchor="middle">On PyPI</text>
+<text x="1090" y="76" font-family="ui-sans-serif,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="19" font-weight="600" fill="#fff" text-anchor="middle">Locked</text>
+<text x="696" y="136" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="18" fill="#c3d2ee" text-anchor="end">macOS arm64</text>
+<line x1="760" y1="130" x2="1090" y2="130" stroke="#3ddc97" stroke-width="5"/>
+<circle cx="760" cy="130" r="15" fill="#3ddc97"/><path d="M754 130 l4.5 5 l8 -10" stroke="#0b1530" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="870" cy="130" r="15" fill="#3ddc97"/><path d="M864 130 l4.5 5 l8 -10" stroke="#0b1530" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="980" cy="130" r="15" fill="#3ddc97"/><path d="M974 130 l4.5 5 l8 -10" stroke="#0b1530" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="1090" cy="130" r="15" fill="#3ddc97"/><path d="M1084 130 l4.5 5 l8 -10" stroke="#0b1530" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="696" y="202" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="18" fill="#c3d2ee" text-anchor="end">Linux x86_64</text>
+<line x1="760" y1="196" x2="1090" y2="196" stroke="#3ddc97" stroke-width="5"/>
+<circle cx="760" cy="196" r="15" fill="#3ddc97"/><path d="M754 196 l4.5 5 l8 -10" stroke="#0b1530" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="870" cy="196" r="15" fill="#3ddc97"/><path d="M864 196 l4.5 5 l8 -10" stroke="#0b1530" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="980" cy="196" r="15" fill="#3ddc97"/><path d="M974 196 l4.5 5 l8 -10" stroke="#0b1530" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="1090" cy="196" r="15" fill="#3ddc97"/><path d="M1084 196 l4.5 5 l8 -10" stroke="#0b1530" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="696" y="268" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="18" fill="#c3d2ee" text-anchor="end">Windows x64</text>
+<line x1="760" y1="262" x2="980" y2="262" stroke="#3ddc97" stroke-width="5"/>
+<circle cx="760" cy="262" r="15" fill="#3ddc97"/><path d="M754 262 l4.5 5 l8 -10" stroke="#0b1530" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="870" cy="262" r="15" fill="#3ddc97"/><path d="M864 262 l4.5 5 l8 -10" stroke="#0b1530" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="980" cy="262" r="15" fill="#3ddc97"/><path d="M974 262 l4.5 5 l8 -10" stroke="#0b1530" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="1090" cy="262" r="15" fill="#0b1530" stroke="#ff7b72" stroke-width="4"/><path d="M1085 257 l10 10 M1095 257 l-10 10" stroke="#ff7b72" stroke-width="3.4" stroke-linecap="round"/>
+<text x="1090" y="298" font-family="ui-sans-serif,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="14" font-weight="700" fill="#ff9d96" text-anchor="middle">LOCK GAP</text>
+<text x="696" y="334" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="18" fill="#c3d2ee" text-anchor="end">source .tar.gz</text>
+<line x1="760" y1="328" x2="870" y2="328" stroke="#3ddc97" stroke-width="5"/>
+<circle cx="760" cy="328" r="15" fill="#3ddc97"/><path d="M754 328 l4.5 5 l8 -10" stroke="#0b1530" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="870" cy="328" r="15" fill="#3ddc97"/><path d="M864 328 l4.5 5 l8 -10" stroke="#0b1530" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="980" cy="328" r="15" fill="#0b1530" stroke="#ff7b72" stroke-width="4"/><path d="M975 323 l10 10 M985 323 l-10 10" stroke="#ff7b72" stroke-width="3.4" stroke-linecap="round"/>
+<text x="980" y="364" font-family="ui-sans-serif,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="14" font-weight="700" fill="#ff9d96" text-anchor="middle">NOT LISTED</text>
+<circle cx="1090" cy="328" r="13" fill="none" stroke="#5d76a6" stroke-width="3" stroke-dasharray="4 5"/>
+</svg>

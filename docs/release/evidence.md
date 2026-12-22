@@ -37,6 +37,22 @@ bodies.
 
 The sample release check returned the expected exit code 1.
 
+## Regression suites
+
+[wheeltrace-regression](https://github.com/madangopalchowdari/wheeltrace-regression) installs a commit
+of WheelTrace and runs 38 cases on every change and once a week. The
+[latest results](https://github.com/madangopalchowdari/wheeltrace-regression/blob/results/README.md)
+are published there.
+
+- **Real releases.** For 16 releases on PyPI and 21 targets each, WheelTrace's prediction was compared
+  with uv 0.13.13, which was asked separately. All 336 agree: 228 with a usable wheel and 108
+  without. This covers tags and `Requires-Python` as PyPI showed them on the day of capture.
+- **Project cases.** 9 for a publisher and 13 for a consumer, with expectations written before the
+  first run.
+- **Sensitivity.** The suites notice two of the defects that the audit fixed when they run on the
+  commit before it. The other four need metadata that these real releases do not have, so only the
+  tests in this repository cover them.
+
 ## Clean installation
 
 The wheel and the source distribution were each installed in new environments with Python 3.12, 3.13

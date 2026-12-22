@@ -155,3 +155,12 @@ jobs:
           path: wheeltrace-share/
           if-no-files-found: error
           retention-days: 7
+
+  regression:
+    name: Regression
+    needs: quality
+    uses: madangopalchowdari/wheeltrace-regression/.github/workflows/suites.yml@c8238ec7455d25de30f1822c4cb33b5f4e7e8c13 # v1.0.0
+    permissions:
+      contents: read
+    with:
+      wheeltrace-ref: ${{ github.sha }}
