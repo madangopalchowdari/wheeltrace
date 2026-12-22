@@ -27,8 +27,8 @@ uv sync --locked --all-groups
 uv run --locked python -m wheeltrace demo
 ```
 
-All commands below are the same on every system. The maintainers have not run them on Windows yet,
-so a report about that is welcome.
+All commands below are the same on every system. CI runs the tests on Linux, macOS and
+Windows. The Windows setup above has not been tried by a person yet, so a report is welcome.
 
 ## A first contribution in fifteen minutes
 

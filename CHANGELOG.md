@@ -24,6 +24,6 @@ Not published. First version.
 
 ### Known limits
 
-- Tested only on macOS with Apple silicon
+- Tested on Linux x86_64, macOS arm64 and Windows x64 only
 - Omissions in `pylock.toml` are always inconclusive
 - No proxy support and no private indexes

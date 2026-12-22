@@ -18,7 +18,7 @@
 - [x] Coverage of at least 90% overall and 100% of the decision module, with branches
 - [x] Clean installation of the wheel and the source distribution on macOS
 - [x] Performance within the proposed budget on one machine
-- [ ] *open* CI has run and passed on Linux and Windows
+- [x] CI has passed on Linux and Windows
 - [ ] *open* Privacy review by someone who did not write the code
 - [ ] *open* A new user follows the quickstart in five minutes, and a contributor adds a fixture in
   fifteen

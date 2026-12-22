@@ -1,7 +1,7 @@
 # Release evidence for 0.1.0rc1
 
-Measured on 2026-12-22 on one machine: MacBook Pro, Apple M5 Pro, 48 GB, macOS 27.3. This is local
-verification. Nothing was published or deployed, and no CI has run.
+Measured on 2026-12-22 on one machine: MacBook Pro, Apple M5 Pro, 48 GB, macOS 27.3. The
+section on CI has its own source. No package was published.
 
 ## Tests
 
@@ -19,6 +19,21 @@ verification. Nothing was published or deployed, and no CI has run.
 
 No line or branch is excluded from coverage except `TYPE_CHECKING` blocks, overloads and protocol
 bodies.
+
+## CI
+
+[First run](https://github.com/madangopalchowdari/wheeltrace/actions/runs/51124818274), 2026-12-22, on GitHub-hosted runners:
+
+| System | Python | Result |
+| --- | --- | --- |
+| Ubuntu 24.04, x86_64 | 3.12, 3.13, 3.14, 3.15 | 774 passed, 1 skipped on each |
+| Windows Server 2025, x64 | 3.12, 3.15 | 763 passed, 12 skipped on each. Coverage 97.77% |
+| macOS 15, arm64 | 3.15 | 774 passed, 1 skipped |
+| macOS 15, arm64 | 3.12 | still waiting for a runner when this was written |
+| Ubuntu 24.04, lowest dependencies | 3.12 | 769 passed, 1 skipped |
+| Ubuntu 24.04, experimental | 3.16 prerelease | 766 passed, 4 skipped |
+
+The sample release check returned the expected exit code 1.
 
 ## Clean installation
 
@@ -69,7 +84,8 @@ Not checked: a screen reader, colour contrast of the theme, and keyboard use of 
 
 ## Open risks
 
-- Linux and Windows have not been executed. File replacement, permissions and signals differ there.
+- Tests that need links, file modes or signals of Linux and macOS are skipped on Windows, so these paths
+  are less tested there.
 - An old first response from PyPI cannot be detected if it does not state its age.
 - The privacy tests were written by the author of the code. Nobody else has reviewed them.
 - Many real locks have markers and will get an inconclusive result. How often is unknown.

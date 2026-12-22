@@ -9,8 +9,8 @@ Read this first when you resume work. Update it when a milestone changes. Last u
 | M2 Evidence, reports, export | done | `tests/e2e/test_privacy.py`, `tests/unit/test_export.py` |
 | M3 PyPI capture and watch | done | `tests/integration`, and the live test |
 | M4 Consumer mode, `uv.lock`, `pylock.toml` | done | `tests/contract/test_locks.py`, [lock files](reference/locks.md) |
-| M5 Targets and content | done as simulation | `tests/unit/test_compatibility.py`. Not executed on Linux or Windows |
-| M6 CI and contributor material | written, CI never run | `tests/cli/test_ci_example.py` |
+| M5 Targets and content | done | `tests/unit/test_compatibility.py`. Real installs of wheels are not tested |
+| M6 CI and contributor material | done | [First CI run](https://github.com/madangopalchowdari/wheeltrace/actions/runs/51124818274), `tests/cli/test_ci_example.py` |
 | M7 Release candidate | local part done | [Evidence](release/evidence.md), [checklist](release/checklist.md) |
 
 ## State of the repository
@@ -24,10 +24,9 @@ Copyright holder, package name, security contact, conduct contact and publishing
 
 ## Next steps
 
-1. Read the first CI runs on Linux and Windows and fix what they find.
-2. Let someone else review the privacy boundary.
-3. Try the tool on a real release of a willing project, first in advisory mode.
-4. Decide about the [validation protocol](validation-protocol.md).
+1. Let someone else review the privacy boundary.
+2. Try the tool on a real release of a willing project, first in advisory mode.
+3. Decide about the [validation protocol](validation-protocol.md).
 
 Next useful task for a contributor: [consumer example in the
 quickstart](contributing/issues/02-consumer-quickstart.md).

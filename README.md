@@ -91,7 +91,7 @@ missing file, and missing evidence never passes.
 | | Supported by design | Actually tested so far |
 | --- | --- | --- |
 | Python | CPython 3.12 and later | 3.12 to 3.15, see [compatibility](docs/reference/compatibility.md) |
-| Systems | Linux, macOS, Windows | macOS on Apple silicon only. CI is written but has not run |
+| Systems | Linux, macOS, Windows | Linux x86_64, macOS arm64 and Windows x64 |
 | Registry | public PyPI | same |
 | Locks | `uv.lock` revisions 0, 2, 3 and 5, `pylock.toml` 1.0 | same |
 

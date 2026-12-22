@@ -8,11 +8,11 @@
 | macOS 27.3, Apple silicon | 3.12.16, 3.13.18, 3.15.3 | wheel and source distribution installed in clean environments | 2026-12-22 |
 | macOS 27.3, Apple silicon | 3.16.0a2, experimental | suite without the packaging and workflow tests, 766 passed | 2026-12-22 |
 | macOS 27.3, Apple silicon | 3.12.16 with packaging 26.1 and urllib3 2.5.0 | suite without the packaging tests, 769 passed | 2026-12-22 |
-| Linux x86_64 | | **not executed.** The CI workflow is written and has never run | |
-| Windows x64 | | **not executed.** Same | |
+| Linux x86_64, Ubuntu 24.04 | 3.12, 3.13, 3.14, 3.15 | full suite in [CI](https://github.com/madangopalchowdari/wheeltrace/actions/runs/51124818274) | 2026-12-22 |
+| Windows x64, Server 2025 | 3.12, 3.15 | full suite in CI, 11 tests for other systems skipped | 2026-12-22 |
 
 Platform fixtures for Windows and Linux are *simulated*. They test how WheelTrace judges wheels for
-those systems. They do not show that WheelTrace itself runs there.
+those systems, not that such a wheel installs. The CI runs above show that WheelTrace itself runs there.
 
 ## Versioned interfaces
 
