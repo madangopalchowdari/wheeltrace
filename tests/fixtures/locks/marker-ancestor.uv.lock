@@ -1,0 +1,43 @@
+version = 1
+revision = 5
+requires-python = ">=3.12"
+
+[manifest]
+constraints = [{ name = "demo-pkg", specifier = "==3.0.2" }]
+
+[[package]]
+name = "jinja2"
+version = "3.1.5"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "demo-pkg" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/00/00/00/jinja2-3.1.5.tar.gz", hash = "sha256:823fc5756771fabf32eac5637c2d8b7925bfaca1e0753bcab7d0b10bdbcb7ce6", size = 244674, upload-time = "2024-12-21T18:30:22.828Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/00/00/00/jinja2-3.1.5-py3-none-any.whl", hash = "sha256:904a3b77a136f4f2a6e3a00021335a24cb0b3f8642d6a5438b72c4e59ac852b4", size = 134596, upload-time = "2024-12-21T18:30:19.133Z" },
+]
+
+[[package]]
+name = "demo-pkg"
+version = "3.0.2"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/00/00/00/demo_pkg-3.0.2.tar.gz", hash = "sha256:0f8e2e90639b4814db8f5f5c082270f8a12a80ede2141d99bbb39fa2db80e9a2", size = 20537, upload-time = "2024-10-18T15:21:54.129Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/00/00/00/Demo_Pkg-3.0.2-cp312-cp312-win32.whl", hash = "sha256:21c16e4e630c4de5032624e00b7417a7201390fe79350d60adfd2b285663cc88", size = 15097, upload-time = "2024-10-18T15:21:22.646Z" },
+    { url = "https://files.pythonhosted.org/packages/00/00/00/Demo_Pkg-3.0.2-cp312-cp312-win_amd64.whl", hash = "sha256:37566a766f0e6f3e3532d243e4d73123b3950c022eba4a927a94a2b931b0ff44", size = 15601, upload-time = "2024-10-18T15:21:23.499Z" },
+    { url = "https://files.pythonhosted.org/packages/00/00/00/Demo_Pkg-3.0.2-cp313-cp313-win32.whl", hash = "sha256:ff05b15d8e4c5a93d5bc99acdbca393b522b70ff47c3e34b51abe9b733916c5b", size = 15101, upload-time = "2024-10-18T15:21:31.207Z" },
+    { url = "https://files.pythonhosted.org/packages/00/00/00/Demo_Pkg-3.0.2-cp313-cp313-win_amd64.whl", hash = "sha256:fce09124d2302d6eef19de885da5c632695b9903609aea31ff54038a27334378", size = 15603, upload-time = "2024-10-18T15:21:32.032Z" },
+    { url = "https://files.pythonhosted.org/packages/00/00/00/Demo_Pkg-3.0.2-cp313-cp313t-win32.whl", hash = "sha256:17c883211383eae99f424f5b34fadcc034f0fa6b29791417965421a58df769c6", size = 15208, upload-time = "2024-10-18T15:21:41.814Z" },
+    { url = "https://files.pythonhosted.org/packages/00/00/00/Demo_Pkg-3.0.2-cp313-cp313t-win_amd64.whl", hash = "sha256:c24e9cb6409828886a3d41d3d80789153f13ade4a036046cf444bff403db5139", size = 15739, upload-time = "2024-10-18T15:21:42.784Z" },
+]
+
+[[package]]
+name = "probe"
+version = "0.1.0"
+source = { virtual = "." }
+dependencies = [
+    { name = "jinja2", marker = "sys_platform == 'win32'" },
+]
+
+[package.metadata]
+requires-dist = [{ name = "jinja2", marker = "sys_platform == 'win32'", specifier = "==3.1.5" }]

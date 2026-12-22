@@ -1,0 +1,13 @@
+lock-version = "1.0"
+created-by = "pip"
+
+[[packages]]
+name = "demo-pkg"
+version = "3.0.2"
+
+[[packages.wheels]]
+name = "Demo_Pkg-3.0.2-cp312-cp312-macosx_11_0_arm64.whl"
+url = "https://files.pythonhosted.org/packages/00/00/00/Demo_Pkg-3.0.2-cp312-cp312-macosx_11_0_arm64.whl"
+
+[packages.wheels.hashes]
+sha256 = "2998e4ffeb1a08a3e1b3320676aecbba79e28c8675dadb44b90f97b202dcd898"

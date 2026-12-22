@@ -1,0 +1,1067 @@
+[
+  {
+    "id": "deadline",
+    "input": {
+      "v": 1,
+      "origin": "synthetic",
+      "expected": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "built": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "registry": [
+        "A"
+      ],
+      "lock": [
+        "A"
+      ],
+      "lock_policy": "all",
+      "elapsed_s": 300,
+      "deadline_s": 300
+    },
+    "expected_exit": 1,
+    "expected_stdout": "{\"publisher\":\"unseen\",\"missing\":[\"B\",\"C\",\"D\",\"E\"],\"consumer\":\"deferred\"}\n"
+  },
+  {
+    "id": "after-deadline",
+    "input": {
+      "v": 1,
+      "origin": "synthetic",
+      "expected": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "built": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "registry": [
+        "A"
+      ],
+      "lock": [
+        "A"
+      ],
+      "lock_policy": "all",
+      "elapsed_s": 301,
+      "deadline_s": 300
+    },
+    "expected_exit": 1,
+    "expected_stdout": "{\"publisher\":\"unseen\",\"missing\":[\"B\",\"C\",\"D\",\"E\"],\"consumer\":\"deferred\"}\n"
+  },
+  {
+    "id": "before-deadline",
+    "input": {
+      "v": 1,
+      "origin": "synthetic",
+      "expected": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "built": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "registry": [
+        "A"
+      ],
+      "lock": [
+        "A"
+      ],
+      "lock_policy": "all",
+      "elapsed_s": 299,
+      "deadline_s": 300
+    },
+    "expected_exit": 2,
+    "expected_stdout": "{\"publisher\":\"pending\",\"missing\":[\"B\",\"C\",\"D\",\"E\"],\"consumer\":\"deferred\"}\n"
+  },
+  {
+    "id": "first-observation",
+    "input": {
+      "v": 1,
+      "origin": "synthetic",
+      "expected": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "built": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "registry": [
+        "A"
+      ],
+      "lock": [
+        "A"
+      ],
+      "lock_policy": "all",
+      "elapsed_s": 0,
+      "deadline_s": 300
+    },
+    "expected_exit": 2,
+    "expected_stdout": "{\"publisher\":\"pending\",\"missing\":[\"B\",\"C\",\"D\",\"E\"],\"consumer\":\"deferred\"}\n"
+  },
+  {
+    "id": "all-locked",
+    "input": {
+      "v": 1,
+      "origin": "synthetic",
+      "expected": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "built": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "registry": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "lock": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "lock_policy": "all",
+      "elapsed_s": 300,
+      "deadline_s": 300
+    },
+    "expected_exit": 0,
+    "expected_stdout": "{\"publisher\":\"listed\",\"missing\":[],\"consumer\":\"covered\"}\n"
+  },
+  {
+    "id": "stale-lock",
+    "input": {
+      "v": 1,
+      "origin": "synthetic",
+      "expected": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "built": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "registry": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "lock": [
+        "A"
+      ],
+      "lock_policy": "all",
+      "elapsed_s": 300,
+      "deadline_s": 300
+    },
+    "expected_exit": 1,
+    "expected_stdout": "{\"publisher\":\"listed\",\"missing\":[],\"consumer\":\"lock_gap\"}\n"
+  },
+  {
+    "id": "equal-count",
+    "input": {
+      "v": 1,
+      "origin": "synthetic",
+      "expected": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "built": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "registry": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "F"
+      ],
+      "lock": [
+        "A"
+      ],
+      "lock_policy": "all",
+      "elapsed_s": 300,
+      "deadline_s": 300
+    },
+    "expected_exit": 1,
+    "expected_stdout": "{\"publisher\":\"unseen\",\"missing\":[\"E\"],\"consumer\":\"deferred\"}\n"
+  },
+  {
+    "id": "permutation",
+    "input": {
+      "v": 1,
+      "origin": "synthetic",
+      "expected": [
+        "E",
+        "D",
+        "C",
+        "B",
+        "A"
+      ],
+      "built": [
+        "E",
+        "D",
+        "C",
+        "B",
+        "A"
+      ],
+      "registry": [
+        "E",
+        "D",
+        "C",
+        "F",
+        "B",
+        "A"
+      ],
+      "lock": [
+        "E",
+        "D",
+        "C",
+        "B",
+        "A"
+      ],
+      "lock_policy": "all",
+      "elapsed_s": 300,
+      "deadline_s": 300
+    },
+    "expected_exit": 0,
+    "expected_stdout": "{\"publisher\":\"listed\",\"missing\":[],\"consumer\":\"covered\"}\n"
+  },
+  {
+    "id": "publisher-only",
+    "input": {
+      "v": 1,
+      "origin": "synthetic",
+      "expected": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "built": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "registry": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "elapsed_s": 300,
+      "deadline_s": 300
+    },
+    "expected_exit": 0,
+    "expected_stdout": "{\"publisher\":\"listed\",\"missing\":[],\"consumer\":\"unassessed\"}\n"
+  },
+  {
+    "id": "empty-inventory",
+    "input": {
+      "v": 1,
+      "origin": "synthetic",
+      "expected": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "built": [],
+      "registry": [],
+      "lock": [],
+      "lock_policy": "all",
+      "elapsed_s": 300,
+      "deadline_s": 300
+    },
+    "expected_exit": 1,
+    "expected_stdout": "{\"publisher\":\"build_gap\",\"missing\":[\"A\",\"B\",\"C\",\"D\",\"E\"],\"consumer\":\"deferred\"}\n"
+  },
+  {
+    "id": "build-omission",
+    "input": {
+      "v": 1,
+      "origin": "synthetic",
+      "expected": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "built": [
+        "A",
+        "C",
+        "E"
+      ],
+      "registry": [
+        "A"
+      ],
+      "lock": [
+        "A"
+      ],
+      "lock_policy": "all",
+      "elapsed_s": 300,
+      "deadline_s": 300
+    },
+    "expected_exit": 1,
+    "expected_stdout": "{\"publisher\":\"build_gap\",\"missing\":[\"B\",\"D\"],\"consumer\":\"deferred\"}\n"
+  },
+  {
+    "id": "empty-registry",
+    "input": {
+      "v": 1,
+      "origin": "synthetic",
+      "expected": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "built": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "registry": [],
+      "lock": [],
+      "lock_policy": "all",
+      "elapsed_s": 300,
+      "deadline_s": 300
+    },
+    "expected_exit": 1,
+    "expected_stdout": "{\"publisher\":\"unseen\",\"missing\":[\"A\",\"B\",\"C\",\"D\",\"E\"],\"consumer\":\"deferred\"}\n"
+  },
+  {
+    "id": "sorted-missing",
+    "input": {
+      "v": 1,
+      "origin": "synthetic",
+      "expected": [
+        "E",
+        "D",
+        "B",
+        "C",
+        "A"
+      ],
+      "built": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "registry": [
+        "C",
+        "E",
+        "A"
+      ],
+      "lock": [
+        "A"
+      ],
+      "lock_policy": "all",
+      "elapsed_s": 300,
+      "deadline_s": 300
+    },
+    "expected_exit": 1,
+    "expected_stdout": "{\"publisher\":\"unseen\",\"missing\":[\"B\",\"D\"],\"consumer\":\"deferred\"}\n"
+  },
+  {
+    "id": "empty-lock",
+    "input": {
+      "v": 1,
+      "origin": "synthetic",
+      "expected": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "built": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "registry": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "lock": [],
+      "lock_policy": "all",
+      "elapsed_s": 300,
+      "deadline_s": 300
+    },
+    "expected_exit": 1,
+    "expected_stdout": "{\"publisher\":\"listed\",\"missing\":[],\"consumer\":\"lock_gap\"}\n"
+  },
+  {
+    "id": "unknown-filter",
+    "input": {
+      "v": 1,
+      "origin": "synthetic",
+      "expected": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "built": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "registry": [
+        "A"
+      ],
+      "lock": [
+        "A"
+      ],
+      "lock_policy": "filtered",
+      "elapsed_s": 300,
+      "deadline_s": 300
+    },
+    "expected_exit": 2,
+    "expected_stdout": "{\"publisher\":\"unknown\",\"missing\":[],\"consumer\":\"unknown\"}\n"
+  },
+  {
+    "id": "lock-contradicts-registry",
+    "input": {
+      "v": 1,
+      "origin": "synthetic",
+      "expected": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "built": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "registry": [
+        "A"
+      ],
+      "lock": [
+        "E"
+      ],
+      "lock_policy": "all",
+      "elapsed_s": 300,
+      "deadline_s": 300
+    },
+    "expected_exit": 2,
+    "expected_stdout": "{\"publisher\":\"unknown\",\"missing\":[],\"consumer\":\"unknown\"}\n"
+  },
+  {
+    "id": "listed-but-unbuilt",
+    "input": {
+      "v": 1,
+      "origin": "synthetic",
+      "expected": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "built": [
+        "B"
+      ],
+      "registry": [
+        "A"
+      ],
+      "lock": [
+        "A"
+      ],
+      "lock_policy": "all",
+      "elapsed_s": 300,
+      "deadline_s": 300
+    },
+    "expected_exit": 2,
+    "expected_stdout": "{\"publisher\":\"unknown\",\"missing\":[],\"consumer\":\"unknown\"}\n"
+  },
+  {
+    "id": "missing-registry",
+    "input": {
+      "v": 1,
+      "origin": "synthetic",
+      "expected": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "built": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "lock": [
+        "A"
+      ],
+      "lock_policy": "all",
+      "elapsed_s": 300,
+      "deadline_s": 300
+    },
+    "expected_exit": 2,
+    "expected_stdout": "{\"publisher\":\"unknown\",\"missing\":[],\"consumer\":\"unknown\"}\n"
+  },
+  {
+    "id": "missing-build",
+    "input": {
+      "v": 1,
+      "origin": "synthetic",
+      "expected": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "registry": [
+        "A"
+      ],
+      "lock": [
+        "A"
+      ],
+      "lock_policy": "all",
+      "elapsed_s": 300,
+      "deadline_s": 300
+    },
+    "expected_exit": 2,
+    "expected_stdout": "{\"publisher\":\"unknown\",\"missing\":[],\"consumer\":\"unknown\"}\n"
+  },
+  {
+    "id": "missing-lock-policy",
+    "input": {
+      "v": 1,
+      "origin": "synthetic",
+      "expected": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "built": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "registry": [
+        "A"
+      ],
+      "lock": [
+        "A"
+      ],
+      "elapsed_s": 300,
+      "deadline_s": 300
+    },
+    "expected_exit": 2,
+    "expected_stdout": "{\"publisher\":\"unknown\",\"missing\":[],\"consumer\":\"unknown\"}\n"
+  },
+  {
+    "id": "orphan-policy",
+    "input": {
+      "v": 1,
+      "origin": "synthetic",
+      "expected": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "built": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "registry": [
+        "A"
+      ],
+      "lock_policy": "all",
+      "elapsed_s": 300,
+      "deadline_s": 300
+    },
+    "expected_exit": 2,
+    "expected_stdout": "{\"publisher\":\"unknown\",\"missing\":[],\"consumer\":\"unknown\"}\n"
+  },
+  {
+    "id": "invalid-version",
+    "input": {
+      "v": 2,
+      "origin": "synthetic",
+      "expected": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "built": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "registry": [
+        "A"
+      ],
+      "lock": [
+        "A"
+      ],
+      "lock_policy": "all",
+      "elapsed_s": 300,
+      "deadline_s": 300
+    },
+    "expected_exit": 2,
+    "expected_stdout": "{\"publisher\":\"unknown\",\"missing\":[],\"consumer\":\"unknown\"}\n"
+  },
+  {
+    "id": "invalid-origin",
+    "input": {
+      "v": 1,
+      "origin": "live",
+      "expected": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "built": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "registry": [
+        "A"
+      ],
+      "lock": [
+        "A"
+      ],
+      "lock_policy": "all",
+      "elapsed_s": 300,
+      "deadline_s": 300
+    },
+    "expected_exit": 2,
+    "expected_stdout": "{\"publisher\":\"unknown\",\"missing\":[],\"consumer\":\"unknown\"}\n"
+  },
+  {
+    "id": "negative-time",
+    "input": {
+      "v": 1,
+      "origin": "synthetic",
+      "expected": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "built": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "registry": [
+        "A"
+      ],
+      "lock": [
+        "A"
+      ],
+      "lock_policy": "all",
+      "elapsed_s": -1,
+      "deadline_s": 300
+    },
+    "expected_exit": 2,
+    "expected_stdout": "{\"publisher\":\"unknown\",\"missing\":[],\"consumer\":\"unknown\"}\n"
+  },
+  {
+    "id": "boolean-deadline",
+    "input": {
+      "v": 1,
+      "origin": "synthetic",
+      "expected": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "built": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "registry": [
+        "A"
+      ],
+      "lock": [
+        "A"
+      ],
+      "lock_policy": "all",
+      "elapsed_s": 300,
+      "deadline_s": true
+    },
+    "expected_exit": 2,
+    "expected_stdout": "{\"publisher\":\"unknown\",\"missing\":[],\"consumer\":\"unknown\"}\n"
+  },
+  {
+    "id": "fractional-elapsed",
+    "input": {
+      "v": 1,
+      "origin": "synthetic",
+      "expected": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "built": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "registry": [
+        "A"
+      ],
+      "lock": [
+        "A"
+      ],
+      "lock_policy": "all",
+      "elapsed_s": 0.1,
+      "deadline_s": 300
+    },
+    "expected_exit": 2,
+    "expected_stdout": "{\"publisher\":\"unknown\",\"missing\":[],\"consumer\":\"unknown\"}\n"
+  },
+  {
+    "id": "unsupported-field",
+    "input": {
+      "v": 1,
+      "origin": "synthetic",
+      "expected": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "built": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "registry": [
+        "A"
+      ],
+      "lock": [
+        "A"
+      ],
+      "lock_policy": "all",
+      "elapsed_s": 300,
+      "deadline_s": 300,
+      "future": true
+    },
+    "expected_exit": 2,
+    "expected_stdout": "{\"publisher\":\"unknown\",\"missing\":[],\"consumer\":\"unknown\"}\n"
+  },
+  {
+    "id": "empty-targets",
+    "input": {
+      "v": 1,
+      "origin": "synthetic",
+      "expected": [],
+      "built": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "registry": [
+        "A"
+      ],
+      "lock": [
+        "A"
+      ],
+      "lock_policy": "all",
+      "elapsed_s": 300,
+      "deadline_s": 300
+    },
+    "expected_exit": 2,
+    "expected_stdout": "{\"publisher\":\"unknown\",\"missing\":[],\"consumer\":\"unknown\"}\n"
+  },
+  {
+    "id": "duplicate-id",
+    "input": {
+      "v": 1,
+      "origin": "synthetic",
+      "expected": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "built": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "registry": [
+        "A"
+      ],
+      "lock": [
+        "A",
+        "A"
+      ],
+      "lock_policy": "all",
+      "elapsed_s": 300,
+      "deadline_s": 300
+    },
+    "expected_exit": 2,
+    "expected_stdout": "{\"publisher\":\"unknown\",\"missing\":[],\"consumer\":\"unknown\"}\n"
+  },
+  {
+    "id": "path-like-id",
+    "input": {
+      "v": 1,
+      "origin": "synthetic",
+      "expected": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "built": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "registry": [
+        "/fake/home/DEMO"
+      ],
+      "lock": [
+        "A"
+      ],
+      "lock_policy": "all",
+      "elapsed_s": 300,
+      "deadline_s": 300
+    },
+    "expected_exit": 2,
+    "expected_stdout": "{\"publisher\":\"unknown\",\"missing\":[],\"consumer\":\"unknown\"}\n"
+  },
+  {
+    "id": "bad-type",
+    "input": {
+      "v": 1,
+      "origin": "synthetic",
+      "expected": [
+        1
+      ],
+      "built": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "registry": [
+        "A"
+      ],
+      "lock": [
+        "A"
+      ],
+      "lock_policy": "all",
+      "elapsed_s": 300,
+      "deadline_s": 300
+    },
+    "expected_exit": 2,
+    "expected_stdout": "{\"publisher\":\"unknown\",\"missing\":[],\"consumer\":\"unknown\"}\n"
+  },
+  {
+    "id": "overlong-id",
+    "input": {
+      "v": 1,
+      "origin": "synthetic",
+      "expected": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "built": [
+        "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+      ],
+      "registry": [
+        "A"
+      ],
+      "lock": [
+        "A"
+      ],
+      "lock_policy": "all",
+      "elapsed_s": 300,
+      "deadline_s": 300
+    },
+    "expected_exit": 2,
+    "expected_stdout": "{\"publisher\":\"unknown\",\"missing\":[],\"consumer\":\"unknown\"}\n"
+  },
+  {
+    "id": "invalid-alphabet",
+    "input": {
+      "v": 1,
+      "origin": "synthetic",
+      "expected": [
+        "abc"
+      ],
+      "built": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "registry": [
+        "A"
+      ],
+      "lock": [
+        "A"
+      ],
+      "lock_policy": "all",
+      "elapsed_s": 300,
+      "deadline_s": 300
+    },
+    "expected_exit": 2,
+    "expected_stdout": "{\"publisher\":\"unknown\",\"missing\":[],\"consumer\":\"unknown\"}\n"
+  },
+  {
+    "id": "registry-not-array",
+    "input": {
+      "v": 1,
+      "origin": "synthetic",
+      "expected": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "built": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "registry": "A",
+      "lock": [
+        "A"
+      ],
+      "lock_policy": "all",
+      "elapsed_s": 300,
+      "deadline_s": 300
+    },
+    "expected_exit": 2,
+    "expected_stdout": "{\"publisher\":\"unknown\",\"missing\":[],\"consumer\":\"unknown\"}\n"
+  }
+]

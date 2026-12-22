@@ -1,0 +1,85 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:wheeltrace:schema:compact:1",
+  "title": "WheelTrace compact synthetic replay input",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "v",
+    "origin",
+    "expected",
+    "built",
+    "registry",
+    "elapsed_s",
+    "deadline_s"
+  ],
+  "properties": {
+    "v": {
+      "const": 1
+    },
+    "origin": {
+      "const": "synthetic"
+    },
+    "expected": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^(?:(?:[A-Z][A-Z0-9_]{0,63}))$"
+      },
+      "maxItems": 100000,
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "built": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^(?:(?:[A-Z][A-Z0-9_]{0,63}))$"
+      },
+      "maxItems": 100000,
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "registry": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^(?:(?:[A-Z][A-Z0-9_]{0,63}))$"
+      },
+      "maxItems": 100000,
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "elapsed_s": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000000000
+    },
+    "deadline_s": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000000000
+    },
+    "lock": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^(?:(?:[A-Z][A-Z0-9_]{0,63}))$"
+      },
+      "maxItems": 100000,
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "lock_policy": {
+      "const": "all"
+    }
+  },
+  "dependentRequired": {
+    "lock": [
+      "lock_policy"
+    ],
+    "lock_policy": [
+      "lock"
+    ]
+  }
+}

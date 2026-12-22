@@ -1,0 +1,450 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:wheeltrace:schema:evidence:1",
+  "title": "WheelTrace evidence bundle",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "schema_version",
+    "origin",
+    "project",
+    "version",
+    "policy",
+    "requirements"
+  ],
+  "properties": {
+    "schema": {
+      "const": "wheeltrace.evidence"
+    },
+    "schema_version": {
+      "const": 1
+    },
+    "origin": {
+      "enum": [
+        "synthetic",
+        "recorded"
+      ]
+    },
+    "project": {
+      "type": "string",
+      "pattern": "^(?:(?:[A-Za-z0-9]([A-Za-z0-9._-]{0,126}[A-Za-z0-9])?))$"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^(?:(?:[A-Za-z0-9][A-Za-z0-9.!+_-]{0,127}))$"
+    },
+    "policy": {
+      "$ref": "#/$defs/policy"
+    },
+    "requirements": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "files",
+        "targets"
+      ],
+      "properties": {
+        "files": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^(?:(?:[A-Za-z0-9][A-Za-z0-9._+!-]{0,254}))$"
+          },
+          "maxItems": 100000,
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "targets": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "python",
+              "tags"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^(?:(?:[A-Za-z0-9][A-Za-z0-9._-]{0,63}))$"
+              },
+              "python": {
+                "type": "string",
+                "pattern": "^(?:(?:3\\.\\d{1,3}(\\.\\d{1,3})?))$"
+              },
+              "tags": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^(?:(?:[A-Za-z0-9_.]{1,64}(-[A-Za-z0-9_.]{1,64}){1,2})|(?:tag-\\d{4,6}))$"
+                },
+                "maxItems": 100000,
+                "minItems": 0,
+                "uniqueItems": true
+              }
+            }
+          },
+          "maxItems": 100000,
+          "minItems": 0
+        }
+      }
+    },
+    "tool_version": {
+      "type": "string",
+      "pattern": "^(?:(?:[A-Za-z0-9.+!]{1,64}))$"
+    },
+    "redaction": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "withheld_fields",
+        "withheld_checks"
+      ],
+      "properties": {
+        "withheld_fields": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^(?:(?:[a-z0-9_]{1,64}))$"
+          },
+          "maxItems": 100000,
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "withheld_checks": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^(?:(?:[a-z0-9_]{1,64}))$"
+          },
+          "maxItems": 100000,
+          "minItems": 0,
+          "uniqueItems": true
+        }
+      }
+    },
+    "build": {
+      "$ref": "#/$defs/build"
+    },
+    "registry": {
+      "$ref": "#/$defs/registry"
+    },
+    "lock": {
+      "$ref": "#/$defs/lock"
+    }
+  },
+  "$defs": {
+    "utc": {
+      "type": "string",
+      "pattern": "^(?:(?:\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d(\\.\\d{1,6})?Z))$"
+    },
+    "file": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "filename"
+      ],
+      "properties": {
+        "filename": {
+          "type": "string",
+          "pattern": "^(?:(?:[A-Za-z0-9][A-Za-z0-9._+!-]{0,254}))$"
+        },
+        "kind": {
+          "enum": [
+            "wheel",
+            "sdist",
+            "other"
+          ]
+        },
+        "tags": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^(?:(?:[A-Za-z0-9_.]{1,64}(-[A-Za-z0-9_.]{1,64}){1,2})|(?:tag-\\d{4,6}))$"
+          },
+          "maxItems": 100000,
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "size": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^(?:(?:[0-9a-f]{64})|(?:digest-\\d{4,6}))$"
+        },
+        "requires_python": {
+          "type": "string",
+          "pattern": "^(?:(?:[0-9A-Za-z.,<>=!~*+_ -]{1,256}))$"
+        },
+        "yanked": {
+          "type": "boolean"
+        },
+        "uploaded_at": {
+          "$ref": "#/$defs/utc"
+        }
+      }
+    },
+    "files": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/file"
+      },
+      "maxItems": 100000,
+      "minItems": 0
+    },
+    "policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "mode",
+        "deadline_s",
+        "yanked",
+        "lock",
+        "verify_content"
+      ],
+      "properties": {
+        "mode": {
+          "enum": [
+            "publisher",
+            "consumer"
+          ]
+        },
+        "deadline_s": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2592000
+        },
+        "yanked": {
+          "enum": [
+            "fail",
+            "allow"
+          ]
+        },
+        "lock": {
+          "enum": [
+            "all",
+            "scoped"
+          ]
+        },
+        "verify_content": {
+          "type": "boolean"
+        }
+      }
+    },
+    "build": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "adapter",
+        "status",
+        "skipped",
+        "files"
+      ],
+      "properties": {
+        "adapter": {
+          "type": "string",
+          "pattern": "^(?:(?:[a-z0-9-]{1,32}/[0-9]{1,4}))$"
+        },
+        "status": {
+          "enum": [
+            "complete",
+            "partial",
+            "failed",
+            "unsupported"
+          ]
+        },
+        "skipped": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "files": {
+          "$ref": "#/$defs/files"
+        },
+        "reason": {
+          "type": "string",
+          "pattern": "^(?:(?:[a-z0-9_]{1,64}))$"
+        },
+        "collected_at": {
+          "$ref": "#/$defs/utc"
+        }
+      }
+    },
+    "observation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "outcome",
+        "offset_ms",
+        "duration_ms",
+        "attempts",
+        "freshness"
+      ],
+      "properties": {
+        "outcome": {
+          "enum": [
+            "listed",
+            "unobserved",
+            "failed"
+          ]
+        },
+        "offset_ms": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "duration_ms": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "attempts": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "freshness": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "status"
+          ],
+          "properties": {
+            "status": {
+              "enum": [
+                "unstated",
+                "cached",
+                "revalidated",
+                "stale",
+                "ambiguous"
+              ]
+            },
+            "age_s": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "last_serial": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            }
+          }
+        },
+        "reason": {
+          "type": "string",
+          "pattern": "^(?:(?:[a-z0-9_]{1,64}))$"
+        },
+        "observed_at": {
+          "$ref": "#/$defs/utc"
+        },
+        "files": {
+          "$ref": "#/$defs/files"
+        }
+      }
+    },
+    "registry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "adapter",
+        "base_offset_ms",
+        "interrupted",
+        "observations"
+      ],
+      "properties": {
+        "adapter": {
+          "type": "string",
+          "pattern": "^(?:(?:[a-z0-9-]{1,32}/[0-9]{1,4}))$"
+        },
+        "base_offset_ms": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "interrupted": {
+          "type": "boolean"
+        },
+        "observations": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/observation"
+          },
+          "maxItems": 10000,
+          "minItems": 1
+        },
+        "started_at": {
+          "$ref": "#/$defs/utc"
+        }
+      }
+    },
+    "lock": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "adapter",
+        "status",
+        "filters",
+        "files",
+        "excluded"
+      ],
+      "properties": {
+        "adapter": {
+          "type": "string",
+          "pattern": "^(?:(?:[a-z0-9-]{1,32}/[0-9]{1,4}))$"
+        },
+        "status": {
+          "enum": [
+            "complete",
+            "partial",
+            "failed",
+            "unsupported"
+          ]
+        },
+        "filters": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^(?:(?:[a-z0-9_]{1,64}))$"
+          },
+          "maxItems": 100000,
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "files": {
+          "$ref": "#/$defs/files"
+        },
+        "excluded": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^(?:(?:[A-Za-z0-9][A-Za-z0-9._+!-]{0,254}))$"
+          },
+          "maxItems": 100000,
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "format_version": {
+          "type": "string",
+          "pattern": "^(?:(?:[0-9.]{1,16}))$"
+        },
+        "reason": {
+          "type": "string",
+          "pattern": "^(?:(?:[a-z0-9_]{1,64}))$"
+        },
+        "read_at": {
+          "$ref": "#/$defs/utc"
+        },
+        "requires_python": {
+          "type": "string",
+          "pattern": "^(?:(?:[0-9A-Za-z.,<>=!~*+_ -]{1,256}))$"
+        }
+      }
+    }
+  }
+}

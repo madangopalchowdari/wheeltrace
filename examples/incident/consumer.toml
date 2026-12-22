@@ -1,0 +1,13 @@
+schema = 1
+project = "demo"
+version = "1.0"
+
+[[targets]]
+id = "linux-x86_64-py313"
+python = "3.13"
+platform = "manylinux_2_28_x86_64"
+
+[[targets]]
+id = "windows-x64-py313"
+python = "3.13"
+platform = "win_amd64"

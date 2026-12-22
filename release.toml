@@ -1,0 +1,12 @@
+# WheelTrace's own release promise. The release workflow checks it. Update it with the version.
+schema = 1
+project = "wheeltrace"
+version = "0.1.0rc1"
+deadline_s = 300
+expected = [
+  "wheeltrace-0.1.0rc1-py3-none-any.whl",
+  "wheeltrace-0.1.0rc1.tar.gz",
+]
+
+[policy]
+verify_content = true

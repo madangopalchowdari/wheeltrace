@@ -1,0 +1,28 @@
+name: Unsupported lock
+description: A lock was declined, or an omission was judged wrongly
+labels: [locks]
+body:
+  - type: markdown
+    attributes:
+      value: Do not attach your lock. Describe how to make a similar one from a public package.
+  - type: input
+    id: tool
+    attributes:
+      label: Tool and version that wrote the lock
+      placeholder: uv 0.13.13
+    validations:
+      required: true
+  - type: input
+    id: reason
+    attributes:
+      label: Reason code that WheelTrace printed
+      placeholder: unsupported_lock_revision
+    validations:
+      required: true
+  - type: textarea
+    id: recipe
+    attributes:
+      label: Commands that produce such a lock from a public package
+      render: text
+    validations:
+      required: true

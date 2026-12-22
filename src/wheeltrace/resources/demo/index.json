@@ -1,0 +1,20 @@
+[
+  {
+    "name": "partial upload",
+    "file": "partial-upload.json",
+    "story": "Four files were built. Only one was listed when the deadline passed.",
+    "exit_code": 1,
+    "findings": [
+      "UNSEEN_AT_DEADLINE"
+    ]
+  },
+  {
+    "name": "stale lock",
+    "file": "stale-lock.json",
+    "story": "The upload finished, but a lock was resolved while only one file was listed.",
+    "exit_code": 1,
+    "findings": [
+      "LOCK_GAP"
+    ]
+  }
+]

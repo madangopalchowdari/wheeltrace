@@ -1,0 +1,40 @@
+name: Wrong or unclear result
+description: WheelTrace gave a result that you think is wrong, or stopped with an error
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This form is public. Attach only a **redacted** bundle, from `wheeltrace export run.json --redact --output share.json`.
+        Do not attach locks, manifests, logs or tokens. Do not report security problems here. See SECURITY.md.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Redacted bundle or compact example
+      description: A compact example with ids such as A and B is often enough.
+      render: json
+  - type: input
+    id: codes
+    attributes:
+      label: Finding or error code
+      placeholder: LOCK_GAP
+  - type: textarea
+    id: doctor
+    attributes:
+      label: Output of "wheeltrace doctor"
+      render: text
+    validations:
+      required: true
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Privacy
+      options:
+        - label: I read everything I attached, and it contains no private data.
+          required: true

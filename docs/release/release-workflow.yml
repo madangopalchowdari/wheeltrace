@@ -1,0 +1,122 @@
+# INACTIVE TEMPLATE. GitHub does not run files outside .github/workflows.
+#
+# Before activating it, the owner must confirm: the package name, the copyright holder, the
+# repository, a security contact, and a PyPI Trusted Publisher bound to this repository, this file
+# name and the environment "pypi". The environment must require a reviewer. No token is needed.
+# See docs/release/checklist.md. Then copy this file to .github/workflows/release.yml.
+name: Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Version to release. It must equal src/wheeltrace/_version.py
+        required: true
+
+permissions: {}
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          python-version: "3.12"
+          enable-cache: false
+      - run: uv sync --locked --all-groups
+      - name: Confirm the version
+        env:
+          REQUESTED: ${{ inputs.version }}
+        run: test "$(uv run --locked python -c 'import wheeltrace; print(wheeltrace.__version__)')" = "$REQUESTED"
+      - name: Build once, with timestamps from the commit
+        run: |
+          SOURCE_DATE_EPOCH="$(git log -1 --format=%ct)" uv build --out-dir dist
+          uv run --locked twine check --strict dist/*
+      - name: Record checksums, dependencies and our own inventory
+        run: |
+          mkdir evidence
+          (cd dist && sha256sum -- *.whl *.tar.gz) > evidence/SHA256SUMS
+          uv export --locked --no-dev --no-emit-project --format cyclonedx1.5 > evidence/dependencies.cdx.json
+          uv run --locked python -m wheeltrace inventory --config release.toml --dist dist --output evidence/build.json
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with: { name: dist, path: dist/, if-no-files-found: error }
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with: { name: evidence, path: evidence/, if-no-files-found: error }
+
+  verify:
+    name: Test the exact files on ${{ matrix.os }}, Python ${{ matrix.python }}
+    needs: build
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    permissions: {}
+    strategy:
+      matrix:
+        os: [ubuntu-24.04, macos-15, windows-2025]
+        python: ["3.12", "3.15"]
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          python-version: ${{ matrix.python }}
+          enable-cache: false
+          ignore-empty-workdir: true
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with: { name: dist, path: dist }
+      - run: |
+          for file in dist/*; do
+            uvx --isolated --from "$file" wheeltrace demo
+            uvx --isolated --from "$file" wheeltrace doctor
+          done
+
+  publish:
+    needs: verify
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    environment: pypi # requires approval by the owner
+    permissions:
+      id-token: write # for Trusted Publishing, in this job only
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with: { name: dist, path: dist }
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with: { name: evidence, path: evidence }
+      - run: cd dist && sha256sum --check --strict ../evidence/SHA256SUMS
+      - uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3
+        with:
+          packages-dir: dist
+
+  confirm:
+    name: Check our own release
+    needs: publish
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          python-version: "3.12"
+          enable-cache: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with: { name: evidence, path: evidence }
+      - run: |
+          uv run --locked python examples/ci/run_check.py --share share -- \
+            watch --config release.toml --build evidence/build.json --online
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: ${{ !cancelled() }}
+        with: { name: wheeltrace-share, path: share/ }

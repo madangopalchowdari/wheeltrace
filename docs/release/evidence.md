@@ -1,0 +1,76 @@
+# Release evidence for 0.1.0rc1
+
+Measured on 2026-12-22 on one machine: MacBook Pro, Apple M5 Pro, 48 GB, macOS 27.3. This is local
+verification. Nothing was published or deployed, and no CI has run.
+
+## Tests
+
+| Check | Result |
+| --- | --- |
+| Supplied acceptance cases | 34 of 34, with exact output and exit code |
+| Full suite on Python 3.12, 3.13, 3.14 and 3.15 | 774 passed, 1 skipped (the live test) on each |
+| Full suite from the unpacked source distribution, Python 3.12 | 774 passed, 1 skipped |
+| Live test against pypi.org | 1 passed, run separately |
+| Coverage with branches | 98.26% overall, 100% of `domain/verdicts.py` (371 statements, 186 branches) |
+| `ruff format --check`, `ruff check`, `mypy --strict` | no findings |
+| `mkdocs build --strict` | no warnings |
+| `twine check --strict` | both files passed |
+| Mutated input: 30000 evidence documents and 8000 locks, fixed seed, one run | no unexpected exception |
+
+No line or branch is excluded from coverage except `TYPE_CHECKING` blocks, overloads and protocol
+bodies.
+
+## Clean installation
+
+The wheel and the source distribution were each installed in new environments with Python 3.12, 3.13
+and 3.15, outside the source tree. In all six, `demo` returned 0 and `replay late.json` printed the
+expected line with exit 1.
+
+## Performance
+
+`uv run --locked python scripts/benchmark.py`, Python 3.12.16, seven runs in fresh processes,
+synthetic data with one build, two observations, one lock and content comparison. The measurement
+includes reading, deciding and JSON output, and excludes starting Python.
+
+| Files per record | Median time | Slowest | Peak memory of Python objects |
+| --- | --- | --- | --- |
+| 1000 | 0.026 s | 0.026 s | 2.2 MiB |
+| 10000 | 0.264 s | 0.265 s | 23.2 MiB |
+
+The proposed budget is 2 s and 128 MiB for 10000. It is not enforced, because it has not been
+calibrated on CI machines.
+
+## Reproducible build
+
+Two builds with `SOURCE_DATE_EPOCH=1767225600` gave identical SHA-256 digests for both files. The
+second was made from a copy in another folder, with changed file times and another Python version.
+Without the variable, the digests differ, because hatchling then uses a fixed default date instead.
+The release template sets it to the time of the commit. Not tested: another operating system, and
+another hatchling version.
+
+## Found by verification
+
+- With `packaging` 25.0 and 26.0, a wheel with the tag `cp315-abi3t` was reported as unusable. The
+  minimum is now 26.1.
+- A refused connection was reported as a timeout.
+- A build gap before the deadline gave exit 2 instead of 1.
+- A declared target that the lock excludes was reported as covered.
+
+Each has a regression test.
+
+## Accessibility
+
+Checked: reports use words for every state and use colour only in addition. `NO_COLOR`, `--no-color`
+and redirected output give plain text. Diagrams in the documentation have a description in words.
+All documentation pages state their language, have one main heading, no skipped level in the content
+and header cells in every table.
+
+Not checked: a screen reader, colour contrast of the theme, and keyboard use of the search dialog.
+
+## Open risks
+
+- Linux and Windows have not been executed. File replacement, permissions and signals differ there.
+- An old first response from PyPI cannot be detected if it does not state its age.
+- The privacy tests were written by the author of the code. Nobody else has reviewed them.
+- Many real locks have markers and will get an inconclusive result. How often is unknown.
+- It is not shown that people reach the right action faster with WheelTrace.

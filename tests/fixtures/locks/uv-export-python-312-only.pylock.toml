@@ -1,0 +1,21 @@
+lock-version = "1.0"
+created-by = "uv"
+requires-python = "==3.12.*"
+
+[[packages]]
+name = "demo-pkg"
+version = "3.0.2"
+index = "https://pypi.org/simple"
+sdist = { url = "https://files.pythonhosted.org/packages/00/00/00/demo_pkg-3.0.2.tar.gz", upload-time = 2024-10-18T15:21:54Z, size = 20537, hashes = { sha256 = "0f8e2e90639b4814db8f5f5c082270f8a12a80ede2141d99bbb39fa2db80e9a2" } }
+wheels = [
+    { name = "demo_pkg-3.0.2-cp312-cp312-macosx_10_13_universal2.whl", url = "https://files.pythonhosted.org/packages/00/00/00/Demo_Pkg-3.0.2-cp312-cp312-macosx_10_13_universal2.whl", upload-time = 2024-10-18T15:21:13Z, size = 14274, hashes = { sha256 = "91871bdb343b1a14f516db479ba86f275a92596935c4dcb504356b07ca2cf7bb" } },
+    { name = "demo_pkg-3.0.2-cp312-cp312-macosx_11_0_arm64.whl", url = "https://files.pythonhosted.org/packages/00/00/00/Demo_Pkg-3.0.2-cp312-cp312-macosx_11_0_arm64.whl", upload-time = 2024-10-18T15:21:14Z, size = 12348, hashes = { sha256 = "2998e4ffeb1a08a3e1b3320676aecbba79e28c8675dadb44b90f97b202dcd898" } },
+    { name = "demo_pkg-3.0.2-cp312-cp312-manylinux_2_17_aarch64.manylinux2014_aarch64.whl", url = "https://files.pythonhosted.org/packages/00/00/00/Demo_Pkg-3.0.2-cp312-cp312-manylinux_2_17_aarch64.manylinux2014_aarch64.whl", upload-time = 2024-10-18T15:21:15Z, size = 24149, hashes = { sha256 = "9eec5398213241541141d45dbda19542c5d6c17b9f7e8bdbf3ddfba22105c2ba" } },
+    { name = "demo_pkg-3.0.2-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl", url = "https://files.pythonhosted.org/packages/00/00/00/Demo_Pkg-3.0.2-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl", upload-time = 2024-10-18T15:21:17Z, size = 23118, hashes = { sha256 = "e50f28e3a621ccc4cb061adce3cbb99f4ba2bfe99c218059aa00824f0d66b5dd" } },
+    { name = "demo_pkg-3.0.2-cp312-cp312-manylinux_2_5_i686.manylinux1_i686.manylinux_2_17_i686.manylinux2014_i686.whl", url = "https://files.pythonhosted.org/packages/00/00/00/Demo_Pkg-3.0.2-cp312-cp312-manylinux_2_5_i686.manylinux1_i686.manylinux_2_17_i686.manylinux2014_i686.whl", upload-time = 2024-10-18T15:21:18Z, size = 22993, hashes = { sha256 = "0d56c53b7e44601de97d1b581fe53f24fd56d0e24aac115e06e37f07ffd0ece5" } },
+    { name = "demo_pkg-3.0.2-cp312-cp312-musllinux_1_2_aarch64.whl", url = "https://files.pythonhosted.org/packages/00/00/00/Demo_Pkg-3.0.2-cp312-cp312-musllinux_1_2_aarch64.whl", upload-time = 2024-10-18T15:21:18Z, size = 24178, hashes = { sha256 = "60b0c40bfd573a6762f02e2dca7fca9cbaa2e0b9cc34ff06b3d56ce2410eb080" } },
+    { name = "demo_pkg-3.0.2-cp312-cp312-musllinux_1_2_i686.whl", url = "https://files.pythonhosted.org/packages/00/00/00/Demo_Pkg-3.0.2-cp312-cp312-musllinux_1_2_i686.whl", upload-time = 2024-10-18T15:21:19Z, size = 23319, hashes = { sha256 = "8a65bf790f6b613aa22e85df9a046346fcceb569cc191710212d8fd645e73fd3" } },
+    { name = "demo_pkg-3.0.2-cp312-cp312-musllinux_1_2_x86_64.whl", url = "https://files.pythonhosted.org/packages/00/00/00/Demo_Pkg-3.0.2-cp312-cp312-musllinux_1_2_x86_64.whl", upload-time = 2024-10-18T15:21:20Z, size = 23352, hashes = { sha256 = "4ce05bd5480ec743c38a291e6d463d047cb15dd59d339fc84a5c2aeb8cb1bcb8" } },
+    { name = "demo_pkg-3.0.2-cp312-cp312-win32.whl", url = "https://files.pythonhosted.org/packages/00/00/00/Demo_Pkg-3.0.2-cp312-cp312-win32.whl", upload-time = 2024-10-18T15:21:22Z, size = 15097, hashes = { sha256 = "21c16e4e630c4de5032624e00b7417a7201390fe79350d60adfd2b285663cc88" } },
+    { name = "demo_pkg-3.0.2-cp312-cp312-win_amd64.whl", url = "https://files.pythonhosted.org/packages/00/00/00/Demo_Pkg-3.0.2-cp312-cp312-win_amd64.whl", upload-time = 2024-10-18T15:21:23Z, size = 15601, hashes = { sha256 = "37566a766f0e6f3e3532d243e4d73123b3950c022eba4a927a94a2b931b0ff44" } },
+]

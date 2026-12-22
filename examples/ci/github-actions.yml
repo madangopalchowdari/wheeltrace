@@ -1,0 +1,52 @@
+# Copy to .github/workflows/ in your project and adapt the marked lines.
+# WheelTrace is not published yet, so the install step uses a commit that you choose.
+name: Release check
+
+on:
+  workflow_dispatch:
+    inputs:
+      advisory:
+        description: Report the result but let the job succeed
+        type: boolean
+        default: false
+
+permissions: {}
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          python-version: "3.13"
+
+      # Adapt: the repository and full commit id of WheelTrace that you reviewed.
+      - name: Install WheelTrace
+        run: |
+          uv venv wt
+          uv pip install --python wt "git+https://github.com/OWNER/wheeltrace@FULL_COMMIT_ID"
+
+      # Adapt: record the inventory in the job that built the files, before the upload,
+      # and pass build.json to this job as an artifact of the same run.
+      - name: Check the release
+        env:
+          ADVISORY: ${{ inputs.advisory && '--advisory' || '' }}
+        run: |
+          wt/bin/python run_check.py --share wheeltrace-share $ADVISORY -- \
+            watch --config wheeltrace.toml --build build.json --online
+
+      # Runs after a failure too. The folder holds only the redacted bundle and its report.
+      - name: Keep the sanitized evidence
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: wheeltrace-share
+          path: wheeltrace-share/
+          if-no-files-found: warn
+          retention-days: 14

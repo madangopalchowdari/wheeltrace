@@ -1,0 +1,30 @@
+# Compatibility and test coverage
+
+## What has been executed
+
+| System | Python | Tests | When |
+| --- | --- | --- | --- |
+| macOS 27.3, Apple silicon | 3.12.16, 3.13.18, 3.14.10, 3.15.3 | full suite, 774 passed on each | 2026-12-22 |
+| macOS 27.3, Apple silicon | 3.12.16, 3.13.18, 3.15.3 | wheel and source distribution installed in clean environments | 2026-12-22 |
+| macOS 27.3, Apple silicon | 3.16.0a2, experimental | suite without the packaging and workflow tests, 766 passed | 2026-12-22 |
+| macOS 27.3, Apple silicon | 3.12.16 with packaging 26.1 and urllib3 2.5.0 | suite without the packaging tests, 769 passed | 2026-12-22 |
+| Linux x86_64 | | **not executed.** The CI workflow is written and has never run | |
+| Windows x64 | | **not executed.** Same | |
+
+Platform fixtures for Windows and Linux are *simulated*. They test how WheelTrace judges wheels for
+those systems. They do not show that WheelTrace itself runs there.
+
+## Versioned interfaces
+
+| Interface | Version | Promise |
+| --- | --- | --- |
+| Evidence, inventory and registry documents | 1 | Later releases keep reading version 1. Files are never rewritten in place. |
+| Compact format | 1 | Permanent. |
+| Report and other JSON output | 1 | Fields may be added in a minor release. Meaning does not change within a version. |
+| Finding and reason codes | | Never reused with another meaning. |
+| Manifest | 1 | Same as evidence. |
+| Python API | `__all__` in `wheeltrace` | Follows the package version. Before 1.0, a minor release may change it, with a note in the changelog. |
+| Command line | | Same as the Python API. |
+
+Unknown major versions and unknown fields are rejected, because a field that is ignored could change
+the decision. An old WheelTrace may therefore refuse evidence from a newer one. Upgrade to read it.

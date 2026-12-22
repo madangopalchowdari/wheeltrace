@@ -1,0 +1,86 @@
+site_name: WheelTrace
+site_description: Replayable evidence about release files
+docs_dir: docs
+site_dir: site
+use_directory_urls: false
+theme:
+  name: mkdocs
+  color_mode: auto
+  user_color_mode_toggle: true
+  highlightjs: false
+plugins:
+  - search
+markdown_extensions:
+  - toc:
+      permalink: true
+exclude_docs: |
+  release/release-workflow.yml
+validation:
+  nav:
+    omitted_files: warn
+    not_found: warn
+  links:
+    not_found: warn
+    anchors: warn
+    unrecognized_links: warn
+nav:
+  - Home: index.md
+  - Learn:
+      - Quickstart: quickstart.md
+      - Concepts: concepts.md
+  - Recipes:
+      - Check a release: recipes/check-a-release.md
+      - Run a check in CI: recipes/ci.md
+      - Monitor an upload: recipes/monitor.md
+      - Diagnose without build access: recipes/consumer.md
+      - A missing Linux wheel: recipes/missing-linux-wheel.md
+      - Lock filters: recipes/lock-filters.md
+      - Replay evidence offline: recipes/replay.md
+      - Compare two snapshots: recipes/compare-snapshots.md
+      - Report an issue safely: recipes/report-an-issue.md
+  - Reference:
+      - Commands: reference/commands.md
+      - Configuration: reference/configuration.md
+      - Exit codes: reference/exit-codes.md
+      - Outcomes: reference/outcomes.md
+      - Finding codes: reference/codes.md
+      - Error and reason codes: reference/error-codes.md
+      - Lock files: reference/locks.md
+      - Platforms and tags: reference/platforms.md
+      - Redaction: reference/redaction.md
+      - Schemas: reference/schemas.md
+      - Compact format: reference/compact.md
+      - Python API: reference/python-api.md
+      - Compatibility: reference/compatibility.md
+      - Dependencies: reference/dependencies.md
+  - Help:
+      - Troubleshooting: troubleshooting.md
+      - Operations: operations.md
+      - Comparison with other tools: comparison.md
+  - Project:
+      - Architecture: architecture.md
+      - Decisions:
+          - Overview: adr/README.md
+          - 1. Evidence, policy, verdict: adr/0001-evidence-policy-verdict.md
+          - 2. Three outcomes: adr/0002-three-outcomes.md
+          - 3. Schema compatibility: adr/0003-schema-compatibility.md
+          - 4. Registry observations: adr/0004-registry-observations.md
+          - 5. Lock omissions: adr/0005-lock-omissions.md
+          - 6. Redaction: adr/0006-redaction.md
+          - 7. Explicit adapters: adr/0007-explicit-adapters.md
+          - 8. Toolchain: adr/0008-toolchain.md
+      - Prepared tasks:
+          - Overview: contributing/issues/README.md
+          - 1. Unexpected files: contributing/issues/01-unexpected-files.md
+          - 2. Consumer quickstart: contributing/issues/02-consumer-quickstart.md
+          - 3. Markdown escaping: contributing/issues/03-markdown-escaping.md
+          - 4. Lock revision: contributing/issues/04-lock-revision.md
+      - Proposals:
+          - Overview: proposals/README.md
+          - HTML timeline: proposals/html-timeline.md
+          - More lock formats: proposals/more-lock-formats.md
+          - npm and GitHub: proposals/npm-github-parity.md
+      - Validation protocol: validation-protocol.md
+      - Release checklist: release/checklist.md
+      - Release evidence: release/evidence.md
+      - Progress: progress.md

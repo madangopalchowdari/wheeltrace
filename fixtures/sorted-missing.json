@@ -1,0 +1,1 @@
+{"v":1,"origin":"synthetic","expected":["E","D","B","C","A"],"built":["A","B","C","D","E"],"registry":["C","E","A"],"lock":["A"],"lock_policy":"all","elapsed_s":300,"deadline_s":300}

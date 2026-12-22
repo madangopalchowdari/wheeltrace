@@ -1,0 +1,15 @@
+name: Idea
+description: Something WheelTrace could do
+labels: [idea]
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: Which real situation would this help with?
+      description: Describe what happened, not only the solution. Leave out private names.
+    validations:
+      required: true
+  - type: textarea
+    id: today
+    attributes:
+      label: What do you do today, and what does another tool lack?

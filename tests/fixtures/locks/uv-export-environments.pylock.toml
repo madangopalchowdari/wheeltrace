@@ -1,0 +1,19 @@
+lock-version = "1.0"
+created-by = "uv"
+environments = ["sys_platform == 'darwin'"]
+requires-python = ">=3.12"
+
+[[packages]]
+name = "demo-pkg"
+version = "3.0.2"
+marker = "sys_platform == 'darwin'"
+index = "https://pypi.org/simple"
+sdist = { url = "https://files.pythonhosted.org/packages/00/00/00/demo_pkg-3.0.2.tar.gz", upload-time = 2024-10-18T15:21:54Z, size = 20537, hashes = { sha256 = "0f8e2e90639b4814db8f5f5c082270f8a12a80ede2141d99bbb39fa2db80e9a2" } }
+wheels = [
+    { name = "demo_pkg-3.0.2-cp312-cp312-macosx_10_13_universal2.whl", url = "https://files.pythonhosted.org/packages/00/00/00/Demo_Pkg-3.0.2-cp312-cp312-macosx_10_13_universal2.whl", upload-time = 2024-10-18T15:21:13Z, size = 14274, hashes = { sha256 = "91871bdb343b1a14f516db479ba86f275a92596935c4dcb504356b07ca2cf7bb" } },
+    { name = "demo_pkg-3.0.2-cp312-cp312-macosx_11_0_arm64.whl", url = "https://files.pythonhosted.org/packages/00/00/00/Demo_Pkg-3.0.2-cp312-cp312-macosx_11_0_arm64.whl", upload-time = 2024-10-18T15:21:14Z, size = 12348, hashes = { sha256 = "2998e4ffeb1a08a3e1b3320676aecbba79e28c8675dadb44b90f97b202dcd898" } },
+    { name = "demo_pkg-3.0.2-cp313-cp313-macosx_10_13_universal2.whl", url = "https://files.pythonhosted.org/packages/00/00/00/Demo_Pkg-3.0.2-cp313-cp313-macosx_10_13_universal2.whl", upload-time = 2024-10-18T15:21:24Z, size = 14274, hashes = { sha256 = "399582389c0149e69647db8b9740c3276f73601a1b6a0089fd238da72d02fef1" } },
+    { name = "demo_pkg-3.0.2-cp313-cp313-macosx_11_0_arm64.whl", url = "https://files.pythonhosted.org/packages/00/00/00/Demo_Pkg-3.0.2-cp313-cp313-macosx_11_0_arm64.whl", upload-time = 2024-10-18T15:21:25Z, size = 12352, hashes = { sha256 = "c797d155bba96617b9e264884e5d31efe0387b066fac1cbfe42d897486511dee" } },
+    { name = "demo_pkg-3.0.2-cp313-cp313t-macosx_10_13_universal2.whl", url = "https://files.pythonhosted.org/packages/00/00/00/Demo_Pkg-3.0.2-cp313-cp313t-macosx_10_13_universal2.whl", upload-time = 2024-10-18T15:21:33Z, size = 14510, hashes = { sha256 = "2e3a46bbf780ccc1cb779cab76e7dcfe269d919713894a31cd2cbf1aa11bb0a7" } },
+    { name = "demo_pkg-3.0.2-cp313-cp313t-macosx_11_0_arm64.whl", url = "https://files.pythonhosted.org/packages/00/00/00/Demo_Pkg-3.0.2-cp313-cp313t-macosx_11_0_arm64.whl", upload-time = 2024-10-18T15:21:34Z, size = 12486, hashes = { sha256 = "72c3e1efc48097e35a2a356cbfb3b60d89ed566d9505f54cc7f77ea152d3405f" } },
+]

@@ -1,0 +1,106 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:wheeltrace:schema:config:1",
+  "title": "WheelTrace manifest (wheeltrace.toml)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "project",
+    "version"
+  ],
+  "properties": {
+    "schema": {
+      "const": 1
+    },
+    "project": {
+      "type": "string",
+      "pattern": "^(?:(?:[A-Za-z0-9]([A-Za-z0-9._-]{0,126}[A-Za-z0-9])?))$"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^(?:(?:[A-Za-z0-9][A-Za-z0-9.!+_-]{0,127}))$"
+    },
+    "deadline_s": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 2592000
+    },
+    "expected": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^(?:(?:[A-Za-z0-9][A-Za-z0-9._+!-]{0,254}))$"
+      },
+      "maxItems": 100000,
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [],
+      "properties": {
+        "yanked": {
+          "enum": [
+            "fail",
+            "allow"
+          ]
+        },
+        "lock": {
+          "enum": [
+            "all",
+            "scoped"
+          ]
+        },
+        "verify_content": {
+          "type": "boolean"
+        }
+      }
+    },
+    "targets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "python"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^(?:(?:[A-Za-z0-9][A-Za-z0-9._-]{0,63}))$"
+          },
+          "python": {
+            "type": "string",
+            "pattern": "^(?:(?:3\\.\\d{1,3}(\\.\\d{1,3})?))$"
+          },
+          "platform": {
+            "type": "string",
+            "maxLength": 64
+          },
+          "free_threaded": {
+            "type": "boolean"
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^(?:(?:[A-Za-z0-9_.]{1,64}(-[A-Za-z0-9_.]{1,64}){1,2}))$"
+            },
+            "maxItems": 100000,
+            "minItems": 0,
+            "uniqueItems": true
+          },
+          "tags_file": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "maxItems": 1000,
+      "minItems": 0
+    }
+  }
+}

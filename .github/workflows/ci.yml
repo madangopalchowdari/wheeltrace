@@ -1,0 +1,157 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions: {}
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  UV_LOCKED: "1"
+  UV_PYTHON_PREFERENCE: only-managed
+
+jobs:
+  quality:
+    name: Lint, types and unit tests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          python-version: "3.12"
+          cache-suffix: quality
+      - run: uv sync --all-groups
+      - run: uv run ruff format --check .
+      - run: uv run ruff check .
+      - run: uv run mypy --strict src/wheeltrace
+      - run: uv run pytest -q tests/acceptance tests/unit tests/property
+
+  tests:
+    name: ${{ matrix.os }}, Python ${{ matrix.python }}
+    needs: quality
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04]
+        python: ["3.12", "3.13", "3.14", "3.15"]
+        include:
+          - { os: macos-15, python: "3.12" }
+          - { os: macos-15, python: "3.15" }
+          - { os: windows-2025, python: "3.12" }
+          - { os: windows-2025, python: "3.15" }
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          python-version: ${{ matrix.python }}
+          cache-suffix: ${{ matrix.python }}
+      - run: uv sync --all-groups
+      - run: uv run pytest -q --cov=wheeltrace --cov-branch --cov-report=term-missing --cov-fail-under=90
+      - name: Require full branch coverage of the decision module
+        run: uv run coverage report --include "*/domain/verdicts.py" --fail-under=100
+      - run: uv run python -m wheeltrace demo
+
+  lowest:
+    name: Lowest supported dependencies
+    needs: quality
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          python-version: "3.12"
+          cache-suffix: lowest
+      - run: uv sync --all-groups
+      - run: uv pip install packaging==26.1 urllib3==2.5.0
+      - run: uv run --no-sync pytest -q tests --ignore=tests/packaging
+
+  prerelease:
+    name: Experimental, Python 3.16 prerelease
+    needs: quality
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    continue-on-error: true
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          python-version: "3.16"
+          cache-suffix: prerelease
+      - run: uv sync --no-default-groups --group test
+      - run: uv run --no-sync pytest -q tests --ignore=tests/packaging
+
+  docs:
+    name: Documentation
+    needs: quality
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          python-version: "3.12"
+          cache-suffix: docs
+      - run: uv sync --all-groups
+      - run: uv run mkdocs build --strict
+
+  sample:
+    name: Sample release check on synthetic evidence
+    needs: quality
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          python-version: "3.12"
+          cache-suffix: sample
+      - run: uv sync
+      - name: A partial upload must fail with exit code 1
+        run: |
+          code=0
+          uv run python examples/ci/run_check.py --share wheeltrace-share -- \
+            check --config examples/incident/wheeltrace.toml \
+            --build examples/incident/build.json \
+            --registry examples/incident/registry-partial.json || code=$?
+          test "$code" -eq 1
+      - name: Keep the sanitized evidence
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: sample-wheeltrace-share
+          path: wheeltrace-share/
+          if-no-files-found: error
+          retention-days: 7
