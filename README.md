@@ -40,7 +40,7 @@ flowchart LR
     P & B & L & K --> E[("🧾 Saved evidence")] --> V{"Verdict"}
     V --> Pass["✅ pass, exit 0"]
     V --> Gap["❌ gap, exit 1"]
-    V --> Unknown["❔ inconclusive, exit 2"]
+    V --> Unknown["🟡 inconclusive, exit 2"]
 ```
 
 In words: WheelTrace compares four records of one release, saves them as evidence, and answers with
@@ -124,7 +124,7 @@ registered, so a package with that name would not be this project.
 | --- | --- |
 | `0` ✅ | Every requested check passes |
 | `1` ❌ | An established gap |
-| `2` ❔ | The evidence is inconclusive, or the command is wrong |
+| `2` 🟡 | The evidence is inconclusive, or the command is wrong |
 | `130` ⏹️ | Interrupted |
 
 A failed lookup is never reported as a missing file, and missing evidence never passes.
